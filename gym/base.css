@@ -55,3 +55,9 @@ details summary::-webkit-details-marker{display:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-reveal]{opacity:1;transform:none}
 }
+
+/* "Website by REXER" credit badge (links back to the studio portfolio) */
+.rexer-badge-wrap{display:flex;justify-content:center;padding:1.4rem 1rem 0}
+.rexer-badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem .95rem .5rem 1rem;border-radius:999px;background:#0A0A0B;color:#C9C9C3;font:500 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px -12px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.32,.72,0,1),border-color .4s}
+.rexer-badge img{height:21px;width:auto;display:block}
+.rexer-badge:hover{transform:translateY(-2px);border-color:#FF6B3D;color:#fff}
