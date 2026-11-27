@@ -41,7 +41,7 @@ Each demo folder is **self-contained** — you can copy one folder, rename the b
 ## Editing the portfolio homepage
 
 The homepage is branded **REXER** (Adithya Abhiman), with contact details filled in:
-studio email rexerstudio.1@gmail.com, personal email adithyaabhiman2006@gmail.com,
+studio email rexerstudio.1@gmail.com,
 WhatsApp +94 76 141 1216, Instagram @rexer.store01 and GitHub.
 
 Still to do (search `index.html` for `EDIT:`):
