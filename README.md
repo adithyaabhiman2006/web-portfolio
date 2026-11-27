@@ -36,15 +36,15 @@ Each demo folder is **self-contained** — you can copy one folder, rename the b
 
 ## Editing the portfolio homepage
 
-Open `index.html` and search for `EDIT:` comments. Fill in:
+The homepage is branded **REXER** (Adithya Abhiman), with contact details filled in:
+studio email rexerstudio.1@gmail.com, personal email adithyaabhiman2006@gmail.com,
+WhatsApp +94 76 141 1216, Instagram @rexer.store01 and GitHub.
 
-1. **Your name** — replace every `[Your Name]` (title, header, hero, about, footer).
-2. **Your photo** — add your photo to `assets/` (for example `assets/your-photo.jpg`) and change `assets/your-photo.svg` in the About section.
-3. **Email** — replace `you@example.com` (contact links and the form's `data-mailto`).
-4. **WhatsApp** — replace `YOURNUMBER` in the two `wa.me` links with your number in international format without `+` or spaces (e.g. `15551234567`), and update the displayed number.
-5. **Prices** — change the currency and amounts in the *Services & Pricing* section.
-6. **Social links** — replace the `#` links in the footer.
-7. **Social preview** — `og:image` needs an absolute URL; it is set to `https://adithyaabhiman2006.github.io/web-portfolio/assets/og-image.jpg`.
+Still to do (search `index.html` for `EDIT:`):
+
+1. **Photo** — add your photo to `assets/` (for example `assets/your-photo.jpg`) and change `assets/your-photo.svg` in the About section.
+2. **Formspree** — replace `YOUR_FORM_ID` so form messages arrive directly (until then the form opens the visitor's email app addressed to rexerstudio.1@gmail.com).
+3. **Prices** — change the currency and amounts in *Services & Pricing* if needed.
 
 ## Editing a demo site
 
