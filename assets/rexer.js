@@ -78,3 +78,20 @@
 
   doc.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* Style gallery: filter demos by mood */
+(function () {
+  var chips = document.querySelectorAll('[data-mood-filter]');
+  var cards = document.querySelectorAll('[data-styles] .style');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var m = chip.getAttribute('data-mood-filter');
+      chips.forEach(function (c) { var on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+      cards.forEach(function (card) {
+        var show = m === 'all' || card.getAttribute('data-mood').split(' ').indexOf(m) > -1;
+        card.hidden = !show;
+        if (show) card.classList.add('is-visible');
+      });
+    });
+  });
+})();
