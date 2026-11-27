@@ -4,7 +4,7 @@ A freelance web-developer portfolio plus five complete demo websites for small b
 
 | Path | Site | Style |
 |---|---|---|
-| `/` | Personal portfolio homepage | Clean, editorial (Instrument Serif + Inter Tight) |
+| `/` | **REXER** studio portfolio | Dark, premium, image-led (Geist + Geist Mono) |
 | `/salon/` | **Velvet & Bloom** — beauty salon, London | Elegant & soft (Cormorant Garamond + Jost) |
 | `/restaurant/` | **Olea & Ember** — wood-fire restaurant, Lisbon | Warm & rich (Fraunces + DM Sans) |
 | `/hotel/` | **Aurelia Cove** — boutique hotel, Santorini | Luxurious (Italiana + Manrope) |
@@ -16,14 +16,13 @@ All business names, people, addresses, phone numbers and emails in the demos are
 ## Project structure
 
 ```
-index.html            Portfolio homepage
+index.html            Portfolio homepage (REXER)
 assets/
-  portfolio.css       Portfolio styles
-  base.css, main.js   Shared base styles + behaviour (copy of _shared/)
-  shots/*.jpg         Screenshots used on the project cards
+  rexer.css           Portfolio styles (colours and fonts in the :root block)
+  rexer.js            Portfolio behaviour: island nav, menu, reveals, form
+  shots/*.jpg         Desktop, inner-section and phone screenshots of each demo
   og-image.jpg        Social-share preview image
   favicon.svg
-  your-photo.svg      Placeholder — replace with your photo
 salon/ restaurant/ hotel/ tuition/ gym/
   index.html          The page (all content lives here)
   style.css           That site's look (colours, fonts, layout)
@@ -42,9 +41,11 @@ WhatsApp +94 76 141 1216, Instagram @rexer.store01 and GitHub.
 
 Still to do (search `index.html` for `EDIT:`):
 
-1. **Photo** — add your photo to `assets/` (for example `assets/your-photo.jpg`) and change `assets/your-photo.svg` in the About section.
-2. **Formspree** — replace `YOUR_FORM_ID` so form messages arrive directly (until then the form opens the visitor's email app addressed to rexerstudio.1@gmail.com).
-3. **Prices** — change the currency and amounts in *Services & Pricing* if needed.
+1. **Photo**: in the About section, replace the "AA" placeholder block with `<img src="assets/adithya.jpg" alt="Adithya Abhiman">` inside `.portrait__core`.
+2. **Formspree**: replace `YOUR_FORM_ID` so form messages arrive directly (until then the form opens the visitor's email app addressed to rexerstudio.1@gmail.com).
+3. **Prices**: change the amounts in the Pricing section and the matching options in the form's Package dropdown.
+
+**New screenshots**: if a demo changes, re-capture `assets/shots/<site>-desk.jpg` (1440x900), `<site>-inner.jpg` (1440x900) and `<site>-phone.jpg` (390x844 at 2x).
 
 ## Editing a demo site
 
@@ -78,10 +79,10 @@ Features switch on through HTML attributes:
 | `form[data-contact]` | Formspree / mailto form handling |
 | `data-year` | Current year |
 
-If you change `_shared/base.css` or `_shared/main.js`, copy them into each site folder and into `assets/`:
+If you change `_shared/base.css` or `_shared/main.js`, copy them into each demo folder:
 
 ```bash
-for d in salon restaurant hotel tuition gym assets; do cp _shared/base.css _shared/main.js $d/; done
+for d in salon restaurant hotel tuition gym; do cp _shared/base.css _shared/main.js $d/; done
 ```
 
 Animations respect the visitor's **reduce motion** setting.
