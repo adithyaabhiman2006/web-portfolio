@@ -44,7 +44,7 @@ Open `index.html` and search for `EDIT:` comments. Fill in:
 4. **WhatsApp** — replace `YOURNUMBER` in the two `wa.me` links with your number in international format without `+` or spaces (e.g. `15551234567`), and update the displayed number.
 5. **Prices** — change the currency and amounts in the *Services & Pricing* section.
 6. **Social links** — replace the `#` links in the footer.
-7. **Social preview** — `og:image` needs an absolute URL; it is set to `https://<username>.github.io/web-portfolio/assets/og-image.jpg`.
+7. **Social preview** — `og:image` needs an absolute URL; it is set to `https://adithyaabhiman2006.github.io/web-portfolio/assets/og-image.jpg`.
 
 ## Editing a demo site
 
