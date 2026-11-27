@@ -1,6 +1,6 @@
 # web-portfolio
 
-A freelance web-developer portfolio plus ten complete demo websites for small businesses, so clients can choose a style. Everything is plain **HTML, CSS and vanilla JavaScript** with no frameworks and no build step, so it runs directly on **GitHub Pages**.
+A freelance web-developer portfolio plus fifteen complete demo websites for small businesses, so clients can choose a style. Everything is plain **HTML, CSS and vanilla JavaScript** with no frameworks and no build step, so it runs directly on **GitHub Pages**.
 
 | Path | Site | Style |
 |---|---|---|
@@ -15,6 +15,11 @@ A freelance web-developer portfolio plus ten complete demo websites for small bu
 | `/realestate/` | **Northbank Estates**, real estate agency, Colombo | Architectural, Swiss grid (Archivo Expanded + IBM Plex Mono) |
 | `/photography/` | **Halcyon Frames**, wedding photographer, Galle | Dark & cinematic (Bodoni Moda + Hanken Grotesk) |
 | `/boutique/` | **Saffron Thread**, fashion boutique, Colombo 05 | Bold & colour-blocked (Unbounded + Instrument Sans) |
+| `/autocare/` | **Gearhouse Auto Care**, car service garage, Nugegoda | Industrial, graphite & red (Barlow Condensed + Barlow) |
+| `/law/` | **Wickrama & De Silva**, attorneys-at-law, Colombo 03 | Editorial & trustworthy (Newsreader + Public Sans) |
+| `/yoga/` | **Still Water**, yoga, spa & retreats, Ella | Calm & natural (Gilda Display + Outfit) |
+| `/travel/` | **Serendib Trails**, Sri Lanka tour operator | Adventurous, ocean & sun (Syne + Plus Jakarta Sans) |
+| `/pets/` | **Wag & Whisker**, pet grooming, vet & daycare, Rajagiriya | Playful (Fredoka + Rubik) |
 
 All business names, people, addresses, phone numbers and emails in the demos are **fictional**. Photos are from [Unsplash](https://unsplash.com) (free Unsplash Licence) and are loaded from Unsplash's CDN.
 
@@ -28,7 +33,7 @@ assets/
   shots/*.jpg         Desktop, inner-section and phone screenshots of each demo
   og-image.jpg        Social-share preview image
   favicon.svg
-salon/ restaurant/ hotel/ tuition/ gym/ dental/ cafe/ realestate/ photography/ boutique/
+salon/ restaurant/ hotel/ tuition/ gym/ dental/ cafe/ realestate/ photography/ boutique/ autocare/ law/ yoga/ travel/ pets/
   index.html          The page (all content lives here)
   style.css           That site's look (colours, fonts, layout)
   base.css, main.js   Shared base styles + behaviour (copied so each folder is self-contained)
@@ -87,7 +92,7 @@ Features switch on through HTML attributes:
 If you change `_shared/base.css` or `_shared/main.js`, copy them into each demo folder:
 
 ```bash
-for d in salon restaurant hotel tuition gym dental cafe realestate photography boutique; do cp _shared/base.css _shared/main.js $d/; done
+for d in salon restaurant hotel tuition gym dental cafe realestate photography boutique autocare law yoga travel pets; do cp _shared/base.css _shared/main.js $d/; done
 ```
 
 Animations respect the visitor's **reduce motion** setting.
@@ -105,9 +110,12 @@ python -m http.server 8000
 
 1. Push this repository to GitHub as `web-portfolio`.
 2. In **Settings → Pages**, set *Source* to **Deploy from a branch**, branch **main**, folder **/ (root)**.
-3. After a minute the site is live at `https://<username>.github.io/web-portfolio/`, and each demo at `/salon/`, `/restaurant/`, `/hotel/`, `/tuition/`, `/gym/`, `/dental/`, `/cafe/`, `/realestate/`, `/photography/` and `/boutique/`.
+3. After a minute the site is live at `https://<username>.github.io/web-portfolio/`, and each demo at `/salon/`, `/restaurant/`, `/hotel/`, `/tuition/`, `/gym/`, `/dental/`, `/cafe/`, `/realestate/`, `/photography/`, `/boutique/`, `/autocare/`, `/law/`, `/yoga/`, `/travel/` and `/pets/`.
 
 ## Credits
 
 - Photography: Unsplash contributors, used under the [Unsplash Licence](https://unsplash.com/license).
 - Fonts: [Google Fonts](https://fonts.google.com) (Open Font Licence).
+
+
+Every demo footer has a small "Website by REXER" badge linking back to the studio portfolio (styles in `_shared/base.css`).
