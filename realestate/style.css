@@ -186,3 +186,6 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:
   .search__f:nth-of-type(3){grid-column:1/-1}
 }
 @media (max-width:640px){.hero__title{font-size:2.15rem}}
+
+/* REXER intro config */
+:root{--di-bg:#121212;--di-fg:#EFEDE8;--di-ac:#7FA58A;--di-font:var(--sans);--di-exit:wipe;--di-in:rise;--di-wt:700;--di-fs:normal;--di-tt:uppercase;--di-ls:-.02em;--di-stretch:125%}

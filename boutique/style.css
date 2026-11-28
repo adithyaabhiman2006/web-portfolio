@@ -166,3 +166,6 @@ body{font-family:var(--sans);background:var(--off);color:var(--ink);font-size:16
 @media (max-width:640px){.hero__title{font-size:clamp(1.9rem,9vw,2.3rem)}}
 @media (min-width:641px){.hero__title{font-size:clamp(2.4rem,3.9vw,4.2rem)}}
 .footer__big{font-size:clamp(2.2rem,9.5vw,9rem)}
+
+/* REXER intro config */
+:root{--di-bg:#0E3B3A;--di-fg:#FBF8F2;--di-ac:#F4A300;--di-font:var(--display);--di-exit:circle;--di-in:bounce;--di-wt:700;--di-fs:normal;--di-tt:none;--di-ls:-.03em;--di-stretch:100%}

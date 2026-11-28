@@ -154,3 +154,6 @@ body{font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:
   .pol{width:44%}
 }
 @media (prefers-reduced-motion:reduce){.blob,.bubble{animation:none}}
+
+/* REXER intro config */
+:root{--di-bg:#2546F0;--di-fg:#FFFFFF;--di-ac:#FFC93C;--di-font:var(--display);--di-exit:circle;--di-in:bounce;--di-wt:700;--di-fs:normal;--di-tt:none;--di-ls:-.01em;--di-stretch:100%}

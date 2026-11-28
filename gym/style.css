@@ -202,3 +202,6 @@ main{overflow-x:clip}
 .social svg{width:20px;height:20px}
 .footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--grey);border-top:1px solid var(--line);padding-top:1.5rem}
 .footer__bottom a{color:var(--volt)}
+
+/* REXER intro config */
+:root{--di-bg:#0A0A0A;--di-fg:#F5F5F0;--di-ac:#D4FF3A;--di-font:var(--display);--di-exit:wipe;--di-in:slam;--di-wt:400;--di-fs:normal;--di-tt:uppercase;--di-ls:.01em;--di-stretch:100%}

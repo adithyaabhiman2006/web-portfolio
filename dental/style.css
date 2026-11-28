@@ -174,3 +174,6 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);font-size
   .strip__inner{grid-template-columns:1fr}
   .hero__trust{gap:1.5rem}
 }
+
+/* REXER intro config */
+:root{--di-bg:#0E3F43;--di-fg:#FFFFFF;--di-ac:#5FD3B6;--di-font:var(--display);--di-exit:curtain;--di-in:rise;--di-wt:700;--di-fs:normal;--di-tt:none;--di-ls:-.02em;--di-stretch:100%}

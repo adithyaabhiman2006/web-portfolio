@@ -189,3 +189,6 @@ body.nav-open .header{color:var(--ivory)}
 .social svg{width:18px;height:18px}
 .footer__bottom{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid rgba(200,177,136,.2);font-size:.8rem;text-align:left}
 .footer__bottom a{color:var(--gold)}
+
+/* REXER intro config */
+:root{--di-bg:#0F1B24;--di-fg:#F7F2EA;--di-ac:#C8B188;--di-font:var(--display);--di-exit:curtain;--di-in:fade;--di-wt:400;--di-fs:normal;--di-tt:none;--di-ls:.06em;--di-stretch:100%}

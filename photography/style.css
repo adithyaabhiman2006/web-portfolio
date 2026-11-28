@@ -137,3 +137,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ivory);font-size:1
   .pk{padding:2rem 0}
   .pk--main{padding:2rem 1.2rem;margin-inline:-1.25rem;padding-inline:1.25rem}
 }
+
+/* REXER intro config */
+:root{--di-bg:#121110;--di-fg:#EFE9DF;--di-ac:#C4A98C;--di-font:var(--serif);--di-exit:fade;--di-in:fade;--di-wt:400;--di-fs:italic;--di-tt:none;--di-ls:-.01em;--di-stretch:100%}

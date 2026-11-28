@@ -59,5 +59,78 @@ details summary::-webkit-details-marker{display:none}
 /* "Website by REXER" credit badge (links back to the studio portfolio) */
 .rexer-badge-wrap{display:flex;justify-content:center;padding:1.4rem 1rem 0}
 .rexer-badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem .95rem .5rem 1rem;border-radius:999px;background:#0A0A0B;color:#C9C9C3;font:500 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px -12px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.32,.72,0,1),border-color .4s}
-.rexer-badge img{height:21px;width:auto;display:block}
+.rexer-badge img{height:15px;width:auto;display:block}
 .rexer-badge:hover{transform:translateY(-2px);border-color:#FF6B3D;color:#fff}
+
+/* ================= REXER premium layer (shared by every demo) ================= */
+/* Each site sets --di-bg / --di-fg / --di-ac / --di-font / --di-exit / --di-in in its style.css */
+body{-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* Smoother scroll reveal */
+[data-reveal]{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+[data-reveal] img{scale:1.07;transition:scale 1.8s cubic-bezier(.16,1,.3,1)}
+[data-reveal].is-visible img{scale:1}
+
+/* Scroll progress */
+.di-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:1001;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--di-ac,#FF6B3D)}
+
+/* ---------- Branded intro ---------- */
+html.di-run{overflow:hidden}
+html.di-run body::after{content:"";position:fixed;inset:0;z-index:9998;background:var(--di-bg,#111);animation:di-kill 0s 5s forwards}
+html.di-built body::after{display:none}
+@keyframes di-kill{to{visibility:hidden}}
+.di{position:fixed;inset:0;z-index:9999;cursor:pointer;animation:di-kill 0s 7s forwards}
+.di__ac,.di__bg{position:absolute;inset:0}
+.di__ac{background:var(--di-ac)}
+.di__bg{background:var(--di-bg);color:var(--di-fg);display:grid;place-items:center;overflow:hidden}
+.di__bg::before{content:"";position:absolute;inset:-20%;background:radial-gradient(50% 45% at 50% 50%,color-mix(in srgb,var(--di-ac) 22%,transparent),transparent 70%);opacity:0;animation:di-fade 1.6s ease .1s forwards}
+.di__inner{position:relative;display:grid;justify-items:center;gap:1.1rem;padding:0 6vw;text-align:center}
+.di__name{font-family:var(--di-font);font-weight:var(--di-wt,500);font-style:var(--di-fs,normal);text-transform:var(--di-tt,none);font-stretch:var(--di-stretch,100%);
+  font-size:clamp(2.4rem,7.4vw,6.4rem);line-height:1.02;letter-spacing:var(--di-ls,-.01em);display:flex;flex-wrap:wrap;justify-content:center;column-gap:.26em}
+.di__w{display:inline-flex;white-space:nowrap}
+.di__ch{display:inline-block;will-change:transform,opacity}
+.di__line{display:block;width:min(240px,40vw);height:2px;border-radius:2px;background:var(--di-ac);transform:scaleX(0);animation:di-line 1s cubic-bezier(.77,0,.18,1) .55s forwards}
+.di__tag{font-size:clamp(.72rem,1.2vw,.82rem);letter-spacing:.3em;text-transform:uppercase;opacity:0;color:color-mix(in srgb,var(--di-fg) 72%,transparent);animation:di-up .9s cubic-bezier(.16,1,.3,1) .85s forwards;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.di__bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--di-ac);animation:di-bar 1.7s cubic-bezier(.65,0,.35,1) .1s forwards}
+.di__by{position:absolute;bottom:22px;left:50%;translate:-50% 0;font:500 10px/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:color-mix(in srgb,var(--di-fg) 40%,transparent);opacity:0;animation:di-fade 1s ease .9s forwards;white-space:nowrap}
+@keyframes di-line{to{transform:scaleX(1)}}
+@keyframes di-bar{to{transform:scaleX(1)}}
+@keyframes di-fade{to{opacity:1}}
+@keyframes di-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* letter entrances */
+.di[data-in="rise"] .di__w{overflow:hidden;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
+.di[data-in="rise"] .di__ch{transform:translateY(115%);animation:di-rise 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.15s + var(--i)*.035s)}
+@keyframes di-rise{to{transform:none}}
+.di[data-in="fade"] .di__ch{opacity:0;transform:translateY(.25em);animation:di-softin 1.4s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.12s + var(--i)*.045s)}
+@keyframes di-softin{to{opacity:1;transform:none}}
+.di[data-in="slam"] .di__ch{opacity:0;transform:scale(2.6) translateY(-10%);animation:di-slam .55s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(.12s + var(--i)*.045s)}
+@keyframes di-slam{60%{opacity:1}to{opacity:1;transform:none}}
+.di[data-in="slam"] .di__name{animation:di-shake .4s ease calc(.5s + var(--n,10)*.045s)}
+@keyframes di-shake{25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+.di[data-in="bounce"] .di__ch{opacity:0;transform:translateY(60%) scale(.3) rotate(-12deg);animation:di-bounce .8s cubic-bezier(.34,1.7,.5,1) forwards;animation-delay:calc(.12s + var(--i)*.04s)}
+@keyframes di-bounce{to{opacity:1;transform:none}}
+
+/* exits */
+.di-out .di{pointer-events:none}
+.di-out .di__inner{animation:di-inner-out .7s cubic-bezier(.7,0,.84,0) forwards}
+@keyframes di-inner-out{to{opacity:0;transform:translateY(-30px) scale(.97)}}
+.di-out .di[data-exit="curtain"] .di__bg{animation:di-curtain 1s cubic-bezier(.76,0,.24,1) .15s forwards}
+.di-out .di[data-exit="curtain"] .di__ac{animation:di-curtain 1s cubic-bezier(.76,0,.24,1) .3s forwards}
+@keyframes di-curtain{from{clip-path:inset(0 0 0 0 round 0)}to{clip-path:inset(0 0 100% 0 round 0 0 50% 50%)}}
+.di-out .di[data-exit="wipe"] .di__bg{animation:di-wipe .95s cubic-bezier(.76,0,.24,1) .1s forwards}
+.di-out .di[data-exit="wipe"] .di__ac{animation:di-wipe .95s cubic-bezier(.76,0,.24,1) .24s forwards}
+@keyframes di-wipe{from{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}to{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%)}}
+.di-out .di[data-exit="circle"] .di__bg{animation:di-iris 1s cubic-bezier(.76,0,.24,1) .1s forwards}
+.di-out .di[data-exit="circle"] .di__ac{animation:di-iris 1s cubic-bezier(.76,0,.24,1) .25s forwards}
+@keyframes di-iris{from{clip-path:circle(150% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+.di-out .di[data-exit="fade"] .di__bg{animation:di-fadeout 1.1s ease .2s forwards}
+.di-out .di[data-exit="fade"] .di__ac{animation:di-fadeout .8s ease 0s forwards}
+@keyframes di-fadeout{to{opacity:0}}
+
+/* hide the floating WhatsApp button + header while the intro plays */
+html.di-run .wa-float{opacity:0}
+.wa-float{transition:transform .3s ease,box-shadow .3s ease,opacity .6s ease}
+@media (prefers-reduced-motion:reduce){.di{display:none}html.di-run{overflow:auto}[data-reveal] img{scale:1}}

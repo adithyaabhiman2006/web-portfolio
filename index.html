@@ -21,16 +21,47 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="preload" as="image" href="assets/shots/hotel-desk.jpg">
   <link rel="stylesheet" href="assets/rexer.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(d){d.classList.add('js');try{var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!/nointro/.test(q)&&(/[?&]intro/.test(q)||!sessionStorage.getItem('rexer-intro')))d.classList.add('intro-run')}catch(e){}})(document.documentElement)</script>
+  <link rel="preload" as="image" href="assets/rexer-logo.svg">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Splash intro (first visit per session) -->
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro__pane intro__pane--ac intro__pane--t"></div>
+    <div class="intro__pane intro__pane--ac intro__pane--b"></div>
+    <div class="intro__pane intro__pane--t"></div>
+    <div class="intro__pane intro__pane--b"></div>
+    <div class="intro__grid"></div>
+    <div class="intro__glow"></div>
+    <div class="intro__flash"></div>
+    <span class="intro__slash"></span>
+    <div class="intro__stage">
+      <div class="intro__center">
+        <div class="intro__logo">
+          <img src="assets/rexer-logo.svg" width="751" height="306" alt="">
+          <span class="intro__shine"></span>
+          <span class="intro__edge"></span>
+        </div>
+        <p class="intro__tag"><span style="--i:0">Websites</span><span style="--i:1">that</span><span style="--i:2">make</span><span style="--i:3">small</span><span style="--i:4">businesses</span><span class="hl" style="--i:5">look</span><span class="hl" style="--i:6">big.</span></p>
+      </div>
+    </div>
+    <canvas class="intro__sparks" data-sparks></canvas>
+    <p class="intro__meta intro__meta--tl"><i></i>REXER Studio</p>
+    <p class="intro__meta intro__meta--tr">Web design &middot; Sri Lanka &middot; Worldwide</p>
+    <p class="intro__meta intro__meta--bl">Est. 2026</p>
+    <p class="intro__skip">Click to enter</p>
+    <p class="intro__count"><span data-intro-count>0</span><sup>%</sup></p>
+    <div class="intro__bar"><i></i></div>
+  </div>
+  <div class="progress" data-progress aria-hidden="true"></div>
 
   <!-- Floating island navigation -->
   <header class="nav" data-nav>
     <div class="nav__pill">
       <a href="#top" class="brand" aria-label="REXER home">
-        <img class="brand__logo" src="assets/rexer-logo-sm.png" width="221" height="120" alt="REXER">
+        <img class="brand__logo" src="assets/rexer-logo.svg" width="751" height="306" alt="REXER">
       </a>
       <nav class="nav__links" aria-label="Main">
         <a href="#work">Work</a>
@@ -70,6 +101,7 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
       <div class="wrap hero__inner">
         <p class="pill pill--live"><span class="pill__dot" aria-hidden="true"></span>Available for new projects</p>
         <h1 class="hero__title" aria-label="Websites that make small businesses look big.">
@@ -598,7 +630,7 @@
       <div class="wrap about__grid">
         <figure class="portrait" data-reveal>
           <div class="portrait__core portrait__core--logo">
-            <img class="portrait__logo" src="assets/rexer-logo.png" width="839" height="454" alt="REXER logo" loading="lazy">
+            <img class="portrait__logo" src="assets/rexer-logo.svg" width="751" height="306" alt="REXER logo" loading="lazy">
             <figcaption>Adithya Abhiman<br><span>Founder</span></figcaption>
           </div>
         </figure>
@@ -718,7 +750,7 @@
           <li><a href="https://wa.me/94761411216" target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a></li>
         </ul>
       </div>
-      <p class="foot__word" aria-hidden="true"><img src="assets/rexer-logo.png" width="839" height="454" alt="" loading="lazy"></p>
+      <p class="foot__word" aria-hidden="true"><img src="assets/rexer-logo.svg" width="751" height="306" alt="" loading="lazy"></p>
       <div class="foot__bottom">
         <p>&copy; <span data-year>2026</span> REXER. All rights reserved.</p>
         <p>Demo businesses are fictional. Photos from Unsplash.</p>
@@ -730,6 +762,7 @@
     <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
   </a>
 
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="assets/rexer.js" defer></script>
 </body>
 </html>

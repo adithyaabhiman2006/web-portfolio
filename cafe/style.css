@@ -176,3 +176,6 @@ body{font-family:var(--sans);background:var(--butter);color:var(--ink);font-size
   .sticker{width:92px;height:92px;font-size:.8rem}
   .collage{height:380px}
 }
+
+/* REXER intro config */
+:root{--di-bg:#1F4D3A;--di-fg:#FFF3D3;--di-ac:#D9432A;--di-font:var(--display);--di-exit:circle;--di-in:bounce;--di-wt:400;--di-fs:normal;--di-tt:none;--di-ls:-.01em;--di-stretch:100%}

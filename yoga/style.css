@@ -155,3 +155,6 @@ body{font-family:var(--sans);font-weight:300;color:var(--text);background:var(--
   .tabs{display:flex;width:100%}
   .tabs button{flex:1;padding:.6rem .4rem}
 }
+
+/* REXER intro config */
+:root{--di-bg:#2F3B2C;--di-fg:#F4F6F0;--di-ac:#C26A4A;--di-font:var(--serif);--di-exit:fade;--di-in:fade;--di-wt:400;--di-fs:normal;--di-tt:none;--di-ls:-.01em;--di-stretch:100%}

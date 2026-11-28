@@ -158,3 +158,6 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);font-size
   .days span{width:72px;font-size:.8rem}
 }
 @media (max-width:640px){.hero::after{background:linear-gradient(180deg,rgba(8,58,80,.5),rgba(8,58,80,.35) 30%,rgba(8,58,80,.88) 62%)}}
+
+/* REXER intro config */
+:root{--di-bg:#0B4F6C;--di-fg:#FFFFFF;--di-ac:#FFB30F;--di-font:var(--display);--di-exit:wipe;--di-in:rise;--di-wt:800;--di-fs:normal;--di-tt:none;--di-ls:-.03em;--di-stretch:100%}

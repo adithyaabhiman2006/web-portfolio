@@ -32,6 +32,7 @@
 
   /* Scroll reveal */
   var revealEls = doc.querySelectorAll('[data-reveal]');
+  var startReveal = function () {
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -42,6 +43,10 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
+  };
+  /* hold reveals (incl. the hero) until the branded intro opens */
+  if (doc.documentElement.classList.contains('di-run')) window.addEventListener('di:open', startReveal, { once: true });
+  else startReveal();
 
   /* Animated counters: <span data-count="1200" data-suffix="+">0</span> */
   var counters = doc.querySelectorAll('[data-count]');
@@ -178,4 +183,93 @@
 
   /* Current year in footer */
   doc.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+
+/* ================= REXER premium layer: branded intro, progress bar, magnetic buttons ================= */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var css = getComputedStyle(root);
+  var v = function (n, d) { return (css.getPropertyValue(n) || '').trim() || d; };
+
+  /* ---------- Branded intro (once per session per site) ---------- */
+  if (root.classList.contains('di-run')) {
+    try { sessionStorage.setItem('di:' + location.pathname, '1'); } catch (e) {}
+    var parts = doc.title.split(/\s+[—|]\s+/);
+    var name = root.getAttribute('data-di-name') || parts[0];
+    var tag = root.getAttribute('data-di-tag') || parts.slice(1).join(' · ');
+    var di = doc.createElement('div');
+    di.className = 'di';
+    di.setAttribute('aria-hidden', 'true');
+    di.setAttribute('data-exit', v('--di-exit', 'curtain'));
+    di.setAttribute('data-in', v('--di-in', 'rise'));
+    var i = 0, html = '';
+    name.split(/\s+/).forEach(function (word) {
+      html += '<span class="di__w">';
+      Array.prototype.forEach.call(word, function (ch) {
+        html += '<span class="di__ch" style="--i:' + (i++) + '">' + ch.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      });
+      html += '</span>';
+    });
+    di.innerHTML = '<div class="di__ac"></div><div class="di__bg"><div class="di__inner">' +
+      '<div class="di__name" style="--n:' + i + '">' + html + '</div><span class="di__line"></span>' +
+      (tag ? '<p class="di__tag"></p>' : '') + '</div><span class="di__bar"></span><span class="di__by">Website by REXER</span></div>';
+    if (tag) di.querySelector('.di__tag').textContent = tag;
+    doc.body.appendChild(di);
+    root.classList.add('di-built');
+    window.scrollTo(0, 0);
+
+    var done = false;
+    var finish = function () {
+      if (done) return; done = true;
+      clearTimeout(t);
+      root.classList.add('di-out');
+      setTimeout(function () { root.classList.remove('di-run'); window.dispatchEvent(new Event('di:open')); }, 250);
+      setTimeout(function () { di.remove(); root.classList.remove('di-out'); }, 1500);
+    };
+    var t = setTimeout(finish, Math.min(1700 + i * 30, 2500));
+    di.addEventListener('click', finish);
+    doc.addEventListener('keydown', function k() { finish(); doc.removeEventListener('keydown', k); });
+  }
+
+  /* ---------- Scroll progress ---------- */
+  var bar = doc.createElement('div');
+  bar.className = 'di-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  doc.body.appendChild(bar);
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = root.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (!fine || reduce) return;
+
+  /* ---------- Magnetic buttons (uses the `translate` property, so each site's own hover transforms still work) ---------- */
+  doc.querySelectorAll('.btn, .wa-float').forEach(function (el) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    var k = el.classList.contains('wa-float') ? .3 : .2;
+    var loop = function () {
+      cx += (tx - cx) * .18; cy += (ty - cy) * .18;
+      el.style.translate = cx.toFixed(2) + 'px ' + cy.toFixed(2) + 'px';
+      if (Math.abs(tx - cx) > .05 || Math.abs(ty - cy) > .05) raf = requestAnimationFrame(loop);
+      else { raf = null; if (!tx && !ty) el.style.translate = ''; }
+    };
+    var go = function () { if (!raf) raf = requestAnimationFrame(loop); };
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      tx = (e.clientX - (r.left + r.width / 2)) * k;
+      ty = (e.clientY - (r.top + r.height / 2)) * k;
+      go();
+    });
+    el.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
+  });
 })();

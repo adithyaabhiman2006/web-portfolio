@@ -139,3 +139,6 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);font-size
   .fee-table td{white-space:normal;font-size:1.05rem}
   .logo__txt{font-size:1.1rem}
 }
+
+/* REXER intro config */
+:root{--di-bg:#13233A;--di-fg:#F5F6F8;--di-ac:#B5868E;--di-font:var(--serif);--di-exit:curtain;--di-in:fade;--di-wt:400;--di-fs:normal;--di-tt:none;--di-ls:-.01em;--di-stretch:100%}
