@@ -619,3 +619,26 @@ body{font-optical-sizing:auto;text-rendering:auto}
 .hero__title{letter-spacing:-.012em}
 .h2,.contact__title{letter-spacing:-.008em}
 .project__name,.cta-card__title{font-weight:450;letter-spacing:-.008em}
+
+/* ---------- Pricing v2: billing switch, launch prices, assurances, add-ons ---------- */
+.bill{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:1.8rem;padding:5px;border-radius:99px;background:var(--bg-2);border:1px solid rgba(255,255,255,.09)}
+.bill__btn{position:relative;z-index:1;font:inherit;font-size:.92rem;font-weight:500;color:var(--soft);background:none;border:0;padding:.65rem 1.4rem;border-radius:99px;cursor:pointer;transition:color .4s var(--ease)}
+.bill__btn[aria-pressed="true"]{color:var(--on-accent)}
+.bill__pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--accent);box-shadow:0 8px 24px -8px rgba(255,107,61,.7);transition:transform .55s var(--ease)}
+.bill[data-mode="month"] .bill__pill{transform:translateX(100%)}
+.plan__price{font-variant-numeric:tabular-nums}
+.plan__price .per{font-size:.32em;color:var(--muted);letter-spacing:0;margin-left:.15em;font-family:var(--sans);font-weight:500}
+.plan__was{margin:-.4rem 0 .4rem;font-size:.88rem;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,107,61,.7)}
+.plan--featured .plan__was{color:rgba(255,255,255,.5)}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;list-style:none}
+.assure li{display:flex;gap:.9rem;align-items:flex-start;padding:1.2rem 1.3rem;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.assure i{font-size:24px;color:var(--accent);flex:none;margin-top:.1rem}
+.assure span{display:grid;gap:.15rem;color:var(--muted);font-size:.92rem;line-height:1.45}
+.assure strong{color:var(--text);font-weight:500;font-size:1rem}
+.addons{margin-top:1rem;padding:clamp(1.4rem,3vw,2rem);border-radius:24px;border:1px solid rgba(255,255,255,.08);background:var(--bg-2);display:grid;grid-template-columns:auto 1fr;gap:1rem 2.5rem;align-items:start}
+.addons__title{font-family:var(--display);font-weight:450;font-size:1.35rem;letter-spacing:-.01em}
+.addons__list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 2.5rem}
+.addons__list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--soft);font-size:.95rem}
+.addons__list b{font-weight:500;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.addons__list small{color:var(--muted);font-weight:400;margin-left:.1em}
+@media (max-width:900px){.assure{grid-template-columns:1fr}.addons{grid-template-columns:1fr}.addons__list{grid-template-columns:1fr}}

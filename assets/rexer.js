@@ -44,7 +44,11 @@
   /* "Choose <plan>" buttons pre-select the package in the form */
   var planSelect = doc.getElementById('f-plan');
   doc.querySelectorAll('[data-plan]').forEach(function (btn) {
-    btn.addEventListener('click', function () { if (planSelect) planSelect.value = btn.getAttribute('data-plan'); });
+    btn.addEventListener('click', function () {
+      if (!planSelect) return;
+      var want = btn.getAttribute('data-plan');
+      for (var i = 0; i < planSelect.options.length; i++) if (planSelect.options[i].text.indexOf(want) === 0) { planSelect.selectedIndex = i; break; }
+    });
   });
 
   /* Contact form: Formspree when configured, otherwise opens the visitor's email app */
@@ -94,6 +98,30 @@
       });
     });
   });
+})();
+
+/* ================= Pricing: pay once / pay monthly ================= */
+(function () {
+  var doc = document, btns = doc.querySelectorAll('[data-bill]'), plans = doc.querySelector('[data-plans]');
+  if (!btns.length || !plans) return;
+  var note = doc.querySelector('[data-bill-note]'), group = btns[0].parentNode;
+  var notes = {
+    once: 'Prices in USD. One-time prices are yours to own; hosting can be free and a domain is about $12 a year. Local pricing in LKR on request.',
+    month: 'Monthly plans run for 12 months and include hosting, your domain, small updates and backups. Then keep it for $15 a month, or own it outright.'
+  };
+  var set = function (mode) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bill') === mode)); });
+    group.setAttribute('data-mode', mode);
+    plans.querySelectorAll('[data-once]').forEach(function (el) {
+      var to = +el.getAttribute('data-' + mode), from = +el.textContent || 0, t0 = performance.now();
+      var step = function (now) { var p = Math.min((now - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    plans.querySelectorAll('[data-per]').forEach(function (el) { el.textContent = mode === 'month' ? '/mo' : ''; });
+    plans.querySelectorAll('[data-was]').forEach(function (el) { el.style.visibility = mode === 'month' ? 'hidden' : ''; });
+    if (note) note.textContent = notes[mode];
+  };
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-bill')); }); });
 })();
 
 /* ================= Premium motion layer ================= */

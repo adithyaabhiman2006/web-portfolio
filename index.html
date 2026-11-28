@@ -712,37 +712,44 @@
     <section class="pricing" id="pricing">
       <div class="wrap">
         <header class="sec-head sec-head--center" data-reveal>
-          <p class="eyebrow">Pricing</p>
-          <h2 class="h2">Simple packages. One-time price.</h2>
-          <p class="lead">You own the website. Hosting can be free, so you only pay for a domain if you want one.</p>
+          <p class="eyebrow">Launch pricing</p>
+          <h2 class="h2">Big-agency quality. <span class="dim">Small-business prices.</span></h2>
+          <p class="lead">Fixed prices, no surprises. Pay once and own it, or spread it monthly with hosting and updates included.</p>
+          <div class="bill" role="group" aria-label="Billing">
+            <button type="button" class="bill__btn" data-bill="once" aria-pressed="true">Pay once</button>
+            <button type="button" class="bill__btn" data-bill="month" aria-pressed="false">Pay monthly</button>
+            <span class="bill__pill" aria-hidden="true"></span>
+          </div>
         </header>
 
-        <div class="plans">
+        <div class="plans" data-plans>
           <article class="plan" data-reveal>
             <div class="plan__core">
-              <h3 class="plan__name">Basic</h3>
-              <p class="plan__for">For new businesses that need to get online fast.</p>
-              <p class="plan__price"><span class="cur">$</span>299</p>
+              <h3 class="plan__name">Starter</h3>
+              <p class="plan__for">A sharp one-page site to get you online this week.</p>
+              <p class="plan__price"><span class="cur">$</span><span data-once="199" data-month="19">199</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was>Usually $299</p>
               <ul class="plan__list" role="list">
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>One-page website, up to 6 sections</li>
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>Mobile-first design</li>
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>WhatsApp and call buttons</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>Mobile-first, fast-loading design</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>WhatsApp, call and email buttons</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Contact form and Google Map</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Basic SEO setup</li>
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>Delivered in 7 days</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>Live in 5 days</li>
               </ul>
-              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Basic ($299)">Choose Basic</a>
+              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Starter">Choose Starter</a>
             </div>
           </article>
 
           <article class="plan plan--featured" data-reveal style="--d:.08s">
             <div class="plan__core">
               <p class="plan__badge">Most popular</p>
-              <h3 class="plan__name">Standard</h3>
-              <p class="plan__for">For growing businesses that want to stand out.</p>
-              <p class="plan__price"><span class="cur">$</span>599</p>
+              <h3 class="plan__name">Business</h3>
+              <p class="plan__for">A full custom website that makes you look like the leader in your area.</p>
+              <p class="plan__price"><span class="cur">$</span><span data-once="399" data-month="35">399</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was>Usually $599</p>
               <ul class="plan__list" role="list">
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Basic</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Starter</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Up to 5 pages</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Custom brand look and animations</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Gallery, reviews and FAQ</li>
@@ -750,8 +757,8 @@
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Google Business Profile setup</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>2 rounds of revisions</li>
               </ul>
-              <a href="#contact" class="btn btn--primary btn--block" data-plan="Standard ($599)">
-                <span>Choose Standard</span>
+              <a href="#contact" class="btn btn--primary btn--block" data-plan="Business">
+                <span>Choose Business</span>
                 <span class="btn__icon" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
               </a>
             </div>
@@ -759,11 +766,12 @@
 
           <article class="plan" data-reveal style="--d:.16s">
             <div class="plan__core">
-              <h3 class="plan__name">Premium</h3>
-              <p class="plan__for">For businesses ready to take bookings and sell online.</p>
-              <p class="plan__price"><span class="cur">$</span>999</p>
+              <h3 class="plan__name">Pro</h3>
+              <p class="plan__for">For businesses ready to take bookings and orders online.</p>
+              <p class="plan__price"><span class="cur">$</span><span data-once="699" data-month="59">699</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was>Usually $999</p>
               <ul class="plan__list" role="list">
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Standard</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Business</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Up to 10 pages</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Online booking or ordering</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Blog or news section</li>
@@ -771,11 +779,29 @@
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Analytics dashboard</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>1 month of free support</li>
               </ul>
-              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Premium ($999)">Choose Premium</a>
+              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Pro">Choose Pro</a>
             </div>
           </article>
         </div>
-        <p class="plans__note" data-reveal>Prices in USD. Local pricing in LKR on request. Need changes later? Care plans start at <strong>$29 a month</strong> for updates, backups and priority support.</p>
+
+        <ul class="assure" role="list" data-reveal>
+          <li><i class="ph-light ph-eye" aria-hidden="true"></i><span><strong>Free homepage preview</strong>See your design before you commit.</span></li>
+          <li><i class="ph-light ph-hand-coins" aria-hidden="true"></i><span><strong>50% now, 50% at launch</strong>Pay the rest only when you're happy.</span></li>
+          <li><i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i><span><strong>Clients worldwide</strong>Card, PayPal, Wise or bank transfer.</span></li>
+        </ul>
+
+        <div class="addons" data-reveal>
+          <h3 class="addons__title">Add-ons</h3>
+          <ul class="addons__list" role="list">
+            <li><span>Extra page</span><b>$39</b></li>
+            <li><span>Logo design</span><b>$69</b></li>
+            <li><span>Copywriting, per page</span><b>$29</b></li>
+            <li><span>Online booking (Starter or Business)</span><b>$99</b></li>
+            <li><span>Second language</span><b>$79</b></li>
+            <li><span>Care plan: updates, backups, priority support</span><b>$15<small>/mo</small></b></li>
+          </ul>
+        </div>
+        <p class="plans__note" data-reveal data-bill-note>Prices in USD. One-time prices are yours to own; hosting can be free and a domain is about $12 a year. Local pricing in LKR on request.</p>
       </div>
     </section>
 
@@ -871,9 +897,9 @@
                 <label for="f-plan">Package</label>
                 <select id="f-plan" name="package">
                   <option>Not sure yet</option>
-                  <option>Basic ($299)</option>
-                  <option>Standard ($599)</option>
-                  <option>Premium ($999)</option>
+                  <option>Starter ($199 or $19 a month)</option>
+                  <option>Business ($399 or $35 a month)</option>
+                  <option>Pro ($699 or $59 a month)</option>
                 </select>
               </div>
               <div class="field field--full">
