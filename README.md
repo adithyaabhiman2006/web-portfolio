@@ -4,7 +4,7 @@ A freelance web-developer portfolio plus twenty-five complete demo websites for 
 
 | Path | Site | Style |
 |---|---|---|
-| `/` | **REXER** studio portfolio | Dark, premium, image-led (Clash Display + General Sans, via Fontshare) |
+| `/` | **REXER** studio portfolio | Dark, premium, image-led (Bricolage Grotesque + Hanken Grotesk, Instrument Serif accents) |
 | `/salon/` | **Velvet & Bloom** — beauty salon, London | Elegant & soft (Cormorant Garamond + Jost) |
 | `/restaurant/` | **Olea & Ember** — wood-fire restaurant, Lisbon | Warm & rich (Fraunces + DM Sans) |
 | `/hotel/` | **Aurelia Cove** — boutique hotel, Santorini | Luxurious (Italiana + Manrope) |
