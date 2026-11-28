@@ -1,6 +1,6 @@
 # web-portfolio
 
-A freelance web-developer portfolio plus fifteen complete demo websites for small businesses, so clients can choose a style. Everything is plain **HTML, CSS and vanilla JavaScript** with no frameworks and no build step, so it runs directly on **GitHub Pages**.
+A freelance web-developer portfolio plus twenty-five complete demo websites for small businesses, so clients can choose a style. Everything is plain **HTML, CSS and vanilla JavaScript** with no frameworks and no build step, so it runs directly on **GitHub Pages**.
 
 | Path | Site | Style |
 |---|---|---|
@@ -20,6 +20,16 @@ A freelance web-developer portfolio plus fifteen complete demo websites for smal
 | `/yoga/` | **Still Water**, yoga, spa & retreats, Ella | Calm & natural (Gilda Display + Outfit) |
 | `/travel/` | **Serendib Trails**, Sri Lanka tour operator | Adventurous, ocean & sun (Syne + Plus Jakarta Sans) |
 | `/pets/` | **Wag & Whisker**, pet grooming, vet & daycare, Rajagiriya | Playful (Fredoka + Rubik) |
+| `/barber/` | **Steel & Fade**, barbershop, Colombo 06 | Vintage, dark & brass (Big Shoulders Display + Libre Franklin) |
+| `/cakes/` | **Sugarloom Cakes**, custom cake studio, Kandy, with a live cake price builder | Sweet & playful (Shrikhand + Quicksand) |
+| `/florist/` | **Petal & Stem**, florist, Colombo 07 | Editorial & botanical (Instrument Serif + Manrope) |
+| `/cowork/` | **Hive Desk**, coworking space, Colombo 03, with a monthly/yearly price toggle | Techy dark & amber (Sora + JetBrains Mono) |
+| `/construction/` | **Brickline Builders**, construction company | Industrial yellow & black (Archivo Black + Work Sans) |
+| `/repair/` | **FixPoint**, phone & laptop repairs, Nugegoda, with an instant price checker | Electric blue & lime (Chakra Petch + Inter) |
+| `/music/` | **Tempo Music Academy**, Colombo 05 | Rhythmic violet & coral (Gabarito + Onest) |
+| `/grocery/` | **Greenbasket**, grocery delivery, Battaramulla, with a WhatsApp cart | Fresh market (Young Serif + Inter) |
+| `/interior/` | **Form & Fold**, interior design studio, Colombo | Warm minimal (DM Serif Display + Inter Tight) |
+| `/surf/` | **Swell Club**, surf school, Arugam Bay | Sunny ocean & sunset (Paytone One + Nunito Sans) |
 
 All business names, people, addresses, phone numbers and emails in the demos are **fictional**. Photos are from [Unsplash](https://unsplash.com) (free Unsplash Licence) and are loaded from Unsplash's CDN.
 
