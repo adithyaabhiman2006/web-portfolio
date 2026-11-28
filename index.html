@@ -28,33 +28,56 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Splash intro (first visit per session) -->
+  <!-- Splash: real preloader, then the work wall, kinetic type, logo strike, column reveal (first visit per session) -->
   <div class="intro" data-intro aria-hidden="true">
-    <div class="intro__pane intro__pane--ac intro__pane--t"></div>
-    <div class="intro__pane intro__pane--ac intro__pane--b"></div>
-    <div class="intro__pane intro__pane--t"></div>
-    <div class="intro__pane intro__pane--b"></div>
-    <div class="intro__grid"></div>
-    <div class="intro__glow"></div>
-    <div class="intro__flash"></div>
-    <span class="intro__slash"></span>
-    <div class="intro__stage">
-      <div class="intro__center">
-        <div class="intro__logo">
-          <img src="assets/rexer-logo.svg" width="751" height="306" alt="">
-          <span class="intro__shine"></span>
-          <span class="intro__edge"></span>
-        </div>
-        <p class="intro__tag"><span style="--i:0">Websites</span><span style="--i:1">that</span><span style="--i:2">make</span><span style="--i:3">small</span><span style="--i:4">businesses</span><span class="hl" style="--i:5">look</span><span class="hl" style="--i:6">big.</span></p>
+    <div class="intro__cols intro__cols--ac"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro__cols intro__cols--bk"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro__scene">
+      <div class="intro__wall" data-wall></div>
+      <div class="intro__shade"></div>
+      <div class="intro__grid"></div>
+      <div class="intro__glow"></div>
+      <div class="intro__flash"></div>
+      <span class="intro__slash"></span>
+
+      <div class="intro__loader">
+        <svg class="intro__ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="intro__ring-bg"/><circle cx="60" cy="60" r="54" class="intro__ring-fg" pathLength="100"/></svg>
+        <p class="intro__pct"><span data-intro-count>0</span></p>
+        <p class="intro__status" data-intro-status>Loading the studio</p>
       </div>
+
+      <p class="intro__type"><span class="intro__lead">We build websites for</span><span class="intro__words"><span class="intro__word" data-word>salons</span></span></p>
+
+      <div class="intro__stage">
+        <div class="intro__center">
+          <div class="intro__logo" data-intro-logo>
+            <img src="assets/rexer-logo.svg" width="751" height="306" alt="">
+            <span class="intro__shine"></span>
+            <span class="intro__edge"></span>
+          </div>
+          <p class="intro__tag"><span style="--i:0">Websites</span><span style="--i:1">that</span><span style="--i:2">make</span><span style="--i:3">small</span><span style="--i:4">businesses</span><span class="hl" style="--i:5">look</span><span class="hl" style="--i:6">big.</span></p>
+        </div>
+      </div>
+      <canvas class="intro__sparks" data-sparks></canvas>
+
+      <p class="intro__meta intro__meta--tl"><i></i>REXER Studio</p>
+      <p class="intro__meta intro__meta--tr">Web design &middot; Sri Lanka &middot; Worldwide</p>
+      <p class="intro__meta intro__meta--bl"><span data-intro-n>00</span> / 25 live demos</p>
+      <p class="intro__meta intro__meta--br">Click to skip</p>
+      <div class="intro__bar"><i></i></div>
     </div>
-    <canvas class="intro__sparks" data-sparks></canvas>
-    <p class="intro__meta intro__meta--tl"><i></i>REXER Studio</p>
-    <p class="intro__meta intro__meta--tr">Web design &middot; Sri Lanka &middot; Worldwide</p>
-    <p class="intro__meta intro__meta--bl">Est. 2026</p>
-    <p class="intro__skip">Click to enter</p>
-    <p class="intro__count"><span data-intro-count>0</span><sup>%</sup></p>
-    <div class="intro__bar"><i></i></div>
+  </div>
+
+  <!-- Page transition loader (opening a demo) -->
+  <div class="pt" data-pt aria-hidden="true">
+    <div class="pt__cols pt__cols--ac"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pt__cols pt__cols--bk"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pt__info">
+      <img src="assets/rexer-logo.svg" width="751" height="306" alt="" class="pt__logo">
+      <p class="pt__label">Opening</p>
+      <p class="pt__name" data-pt-name>Demo</p>
+      <div class="pt__bar"><i></i></div>
+    </div>
   </div>
   <div class="progress" data-progress aria-hidden="true"></div>
 

@@ -122,72 +122,184 @@
     mo.observe(doc.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  /* ---------- Splash intro ---------- */
+  /* ---------- Splash v2: real preloader -> work wall + kinetic type -> logo strike -> columns ---------- */
   var intro = doc.querySelector('[data-intro]');
   if (intro && root.classList.contains('intro-run')) {
     if (lenis) lenis.stop();
     window.scrollTo(0, 0);
     try { sessionStorage.setItem('rexer-intro', '1'); } catch (e) {}
-    var countEl = intro.querySelector('[data-intro-count]');
-    var bar = intro.querySelector('.intro__bar');
-    var t0 = performance.now(), DUR = 2100, done = false;
-    var tick = function (now) {
-      var p = Math.min((now - t0) / DUR, 1);
-      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      countEl.textContent = Math.round(e * 100);
-      bar.style.setProperty('--ip', e.toFixed(4));
-      if (p < 1 && !done) requestAnimationFrame(tick);
+    var q = function (s) { return intro.querySelector(s); };
+    var countEl = q('[data-intro-count]'), statusEl = q('[data-intro-status]'), nEl = q('[data-intro-n]');
+    var ring = q('.intro__ring-fg'), bar = q('.intro__bar'), wordEl = q('[data-word]'), logo = q('[data-intro-logo]');
+    var done = false, timers = [], logoAt = 0;
+    var later = function (fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; };
+
+    /* Build the wall from the gallery cards, so it always shows every demo */
+    var slugs = [];
+    doc.querySelectorAll('.style[href]').forEach(function (a) { var s = a.getAttribute('href').replace(/\/$/, ''); if (s && s.indexOf('#') < 0) slugs.push(s); });
+    var small = innerWidth < 700, nCols = small ? 4 : 6, perCol = small ? 5 : 6;
+    var wall = q('[data-wall]'), srcs = {};
+    for (var c = 0; c < nCols; c++) {
+      var col = doc.createElement('div'); col.className = 'intro__wcol';
+      var set = [];
+      for (var k = 0; k < perCol; k++) set.push(slugs[(c * 4 + k * 3) % slugs.length]);
+      set.concat(set).forEach(function (s) {
+        var im = doc.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = 'assets/shots/thumbs/' + s + '.jpg';
+        srcs[im.src] = 1; col.appendChild(im);
+      });
+      wall.appendChild(col);
+    }
+
+    /* Real loading progress: fonts + logo + every wall thumbnail */
+    var jobs = Object.keys(srcs).map(function (src) {
+      return new Promise(function (res) { var i = new Image(); i.onload = i.onerror = res; i.src = src; });
+    });
+    var demosLoaded = 0;
+    jobs.forEach(function (p) { p.then(function () { demosLoaded++; }); });
+    jobs.push(new Promise(function (res) { var i = new Image(); i.onload = i.onerror = res; i.src = 'assets/rexer-logo.svg'; }));
+    if (doc.fonts && doc.fonts.ready) jobs.push(doc.fonts.ready);
+    var total = jobs.length, loaded = 0;
+    jobs.forEach(function (p) { p.then(function () { loaded++; }); });
+
+    var t0 = performance.now(), shown = 0, MIN = 900, MAX = 4000, ready = false;
+    var statuses = [[0, 'Loading the studio'], [.3, 'Gathering 25 demos'], [.7, 'Polishing pixels'], [1, 'Ready']], lastStatus = '';
+    var loop = function (now) {
+      if (done) return;
+      var el = now - t0;
+      var target = Math.min(loaded / total, el / MIN);       // never faster than MIN, never ahead of real loading
+      if (el > MAX) target = 1;                              // slow network: don't hold people hostage
+      shown += (target - shown) * .2;
+      if (target === 1 && shown > .985) shown = 1;
+      countEl.textContent = Math.round(shown * 100);
+      ring.style.strokeDashoffset = (100 - shown * 100).toFixed(2);
+      bar.style.setProperty('--ip', (shown * .35).toFixed(4));
+      nEl.textContent = ('0' + Math.min(25, Math.round(shown * Math.max(demosLoaded, 1) / Math.max(Object.keys(srcs).length, 1) * 25))).slice(-2);
+      for (var i = statuses.length - 1; i >= 0; i--) if (shown >= statuses[i][0]) { if (lastStatus !== statuses[i][1]) { lastStatus = statuses[i][1]; statusEl.textContent = lastStatus; } break; }
+      if (shown === 1 && !ready) { ready = true; nEl.textContent = '25'; intro.classList.add('s-ready'); later(stageWall, 260); }
+      if (!ready || shown < 1) requestAnimationFrame(loop);
     };
-    requestAnimationFrame(tick);
+    requestAnimationFrame(loop);
+
+    /* Kinetic type: business names flicker past, speeding up then landing */
+    var words = ['salons', 'cafés', 'gyms', 'hotels', 'clinics', 'bakeries', 'law firms', 'florists', 'barbers', 'builders', 'surf schools', 'music schools'];
+    var gaps = [260, 190, 140, 105, 85, 75, 70, 75, 90, 115, 150, 210];
+    var setWord = function (w, dur, final) {
+      wordEl.classList.remove('is-in', 'is-final'); void wordEl.offsetWidth;
+      if (final) { wordEl.innerHTML = 'your <em>business.</em>'; wordEl.classList.add('is-final'); }
+      else { wordEl.textContent = w; wordEl.style.setProperty('--wd', dur + 'ms'); wordEl.classList.add('is-in'); }
+    };
+    var stageWall = function () {
+      if (done) return;
+      intro.classList.add('s-wall');
+      var at = 480;
+      words.forEach(function (w, i) { later(function () { setWord(w, Math.max(gaps[i], 90)); bar.style.setProperty('--ip', (.35 + i / words.length * .3).toFixed(4)); }, at); at += gaps[i]; });
+      later(function () { setWord('', 0, true); bar.style.setProperty('--ip', .7); }, at);
+      later(stageLogo, at + 820);
+    };
 
     /* Spark burst when the slash strikes */
-    var cv = intro.querySelector('[data-sparks]');
-    var ctx = cv.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W, H, parts = [];
+    var cv = q('[data-sparks]'), ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, parts = [];
     var size = function () { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
     size();
     var burst = function () {
-      var cx = W / 2, cy = H / 2, n = innerWidth < 640 ? 70 : 140;
+      var cx = W / 2, cy = H / 2, n = small ? 80 : 160;
       for (var i = 0; i < n; i++) {
-        var ang = Math.random() * Math.PI * 2;
-        var sp = (2 + Math.random() * 11) * dpr;
-        // bias sparks to fly out perpendicular to the 35deg slash
+        var ang = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 12) * dpr;
         if (Math.random() < .6) ang = (Math.random() < .5 ? 0.61 : 0.61 + Math.PI) + (Math.random() - .5) * .9;
         parts.push({ x: cx + (Math.random() - .5) * 60 * dpr, y: cy + (Math.random() - .5) * 60 * dpr, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2 * dpr,
-          life: 1, decay: .012 + Math.random() * .022, w: (Math.random() * 1.6 + .6) * dpr, c: Math.random() < .25 ? '255,240,230' : (Math.random() < .5 ? '255,107,61' : '255,170,120') });
+          life: 1, decay: .011 + Math.random() * .02, w: (Math.random() * 1.6 + .6) * dpr, c: Math.random() < .25 ? '255,240,230' : (Math.random() < .5 ? '255,107,61' : '255,170,120') });
       }
     };
     var anim = function () {
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
       for (var i = parts.length - 1; i >= 0; i--) {
         var p = parts[i];
         p.vx *= .975; p.vy = p.vy * .975 + .16 * dpr; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
         if (p.life <= 0) { parts.splice(i, 1); continue; }
-        ctx.strokeStyle = 'rgba(' + p.c + ',' + p.life.toFixed(3) + ')';
-        ctx.lineWidth = p.w; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(' + p.c + ',' + p.life.toFixed(3) + ')'; ctx.lineWidth = p.w; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4); ctx.stroke();
       }
       if (parts.length && !done) requestAnimationFrame(anim);
     };
-    var sparkT = setTimeout(function () { burst(); anim(); }, 1150);
 
+    var stageLogo = function () {
+      if (done) return;
+      intro.classList.add('s-logo'); logoAt = performance.now();
+      later(function () { burst(); anim(); }, 930);
+      var b0 = performance.now(), bt = function (now) { var p = Math.min((now - b0) / 2100, 1); bar.style.setProperty('--ip', (.7 + p * .3).toFixed(4)); if (p < 1 && !done) requestAnimationFrame(bt); };
+      requestAnimationFrame(bt);
+      later(finish, 2150);
+    };
+
+    /* Exit: logo flies into the nav logo, columns open */
+    var navLogo = doc.querySelector('.brand__logo');
     var finish = function () {
       if (done) return; done = true;
-      clearTimeout(sparkT); clearTimeout(outT);
-      countEl.textContent = '100'; bar.style.setProperty('--ip', 1);
+      timers.forEach(clearTimeout);
+      bar.style.setProperty('--ip', 1);
+      var canFlip = navLogo && logoAt && performance.now() - logoAt > 1150 && navLogo.getBoundingClientRect().width > 0;
+      if (canFlip) {
+        var a = logo.getBoundingClientRect(), b = navLogo.getBoundingClientRect();
+        navLogo.style.opacity = '0';
+        logo.style.animation = 'none';
+        logo.style.transformOrigin = '0 0';
+        logo.style.transition = 'transform 1s cubic-bezier(.6,0,.2,1)';
+        requestAnimationFrame(function () {
+          logo.style.transform = 'translate3d(' + (b.left - a.left).toFixed(1) + 'px,' + (b.top - a.top).toFixed(1) + 'px,0) scale(' + (b.width / a.width).toFixed(4) + ')';
+        });
+      } else intro.classList.add('s-noflip');
+      intro.classList.add('s-out');
       root.classList.add('intro-out');
       setTimeout(function () {
         root.classList.remove('intro-run', 'intro-out');
+        if (navLogo) navLogo.style.opacity = '';
         intro.remove();
         if (lenis) lenis.start();
-      }, 1600);
+      }, 1700);
     };
-    var outT = setTimeout(finish, 2650);
     intro.addEventListener('click', finish);
     doc.addEventListener('keydown', function k() { finish(); doc.removeEventListener('keydown', k); });
   } else if (intro) { intro.remove(); }
+
+  /* ---------- Page transition loader: columns sweep in, "Opening <name>", then navigate ---------- */
+  var pt = doc.querySelector('[data-pt]');
+  if (pt) {
+    var ptName = pt.querySelector('[data-pt-name]'), prefetched = {};
+    var internal = function (a) {
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
+      var h = a.getAttribute('href') || '';
+      return h && h.charAt(0) !== '#' && !/^(mailto:|tel:|https?:|\/\/|javascript:)/i.test(h);
+    };
+    var nameFor = function (a) {
+      var n = a.querySelector('.style__name') || (a.closest('.project') && a.closest('.project').querySelector('.project__name'));
+      if (n) return n.textContent.trim();
+      var img = a.querySelector('img[alt]');
+      if (img && img.alt) return img.alt.replace(/\s+website$/i, '').replace(/\s+(boutique hotel|beauty salon|tuition centre|dental clinic).*$/i, '');
+      var s = (a.getAttribute('href') || '').replace(/\/.*$/, '');
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    };
+    doc.addEventListener('pointerover', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!internal(a) || prefetched[a.href]) return;
+      prefetched[a.href] = 1;
+      var l = doc.createElement('link'); l.rel = 'prefetch'; l.href = a.href; doc.head.appendChild(l);
+    });
+    doc.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest('a[href]');
+      if (!internal(a) || reduce) return;
+      e.preventDefault();
+      ptName.textContent = nameFor(a);
+      pt.classList.add('is-on');
+      setTimeout(function () { location.href = a.href; }, 1250);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      pt.classList.add('pt-reset'); pt.classList.remove('is-on');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pt.classList.remove('pt-reset'); }); });
+    });
+  }
 
   /* ---------- Scroll progress + receding stacked cards ---------- */
   var prog = doc.querySelector('[data-progress]');
