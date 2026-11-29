@@ -832,7 +832,10 @@
         <button type="button" class="pay__close" data-pay-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
         <p class="eyebrow">Checkout</p>
         <h2 class="pay__title" id="pay-title"><span data-pay-plan>Business</span> website</h2>
-        <div class="pay__opts" data-pay-opts role="radiogroup" aria-label="How do you want to pay?"></div>
+        <p class="pay__label">Pay with</p>
+        <div class="pay__opts pay__opts--method" data-pay-methods role="radiogroup" aria-label="Payment method"></div>
+        <p class="pay__label">Payment</p>
+        <div class="pay__opts" data-pay-opts role="radiogroup" aria-label="How much to pay now"></div>
         <div class="pay__grid">
           <div class="field"><label for="p-first">First name</label><input id="p-first" name="first_name" autocomplete="given-name" required></div>
           <div class="field"><label for="p-last">Last name</label><input id="p-last" name="last_name" autocomplete="family-name" required></div>
@@ -847,8 +850,21 @@
           <span class="btn__icon" aria-hidden="true"><i class="ph-light ph-lock-simple"></i></span>
         </button>
         <p class="form-status" data-pay-status role="status" aria-live="polite"></p>
-        <p class="pay__alt">Prefer bank transfer? <a class="u" href="https://wa.me/94761411216" target="_blank" rel="noopener" data-pay-wa>Message us on WhatsApp</a> and we'll send the details.</p>
+        <p class="pay__alt">Questions? <a class="u" href="https://wa.me/94761411216" target="_blank" rel="noopener" data-pay-wa>Message us on WhatsApp</a>.</p>
       </form>
+      <div class="pay__core pay__bank" data-pay-bank hidden>
+        <button type="button" class="pay__close" data-pay-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
+        <p class="eyebrow">Bank transfer</p>
+        <h2 class="pay__title">Almost done</h2>
+        <p class="pay__fine">Transfer the amount below from your bank app or online banking, using the reference so we can match your payment.</p>
+        <dl class="bank" data-bank-list></dl>
+        <p class="pay__fine" data-bank-note></p>
+        <a class="btn btn--primary btn--block" data-bank-wa href="https://wa.me/94761411216" target="_blank" rel="noopener">
+          <span>Send payment slip on WhatsApp</span>
+          <span class="btn__icon" aria-hidden="true"><i class="ph-light ph-whatsapp-logo"></i></span>
+        </a>
+        <p class="pay__alt">We've also saved your order. We'll confirm on WhatsApp or email once the payment arrives.</p>
+      </div>
     </dialog>
 
     <!-- ABOUT -->

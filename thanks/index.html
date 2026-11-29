@@ -43,7 +43,19 @@
   </main>
   <script>
     (function () {
-      var id = (new URLSearchParams(location.search).get('order') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 24);
+      var q = new URLSearchParams(location.search);
+      var id = (q.get('order') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 24);
+      if (q.get('status') === 'failed') {
+        document.title = 'Payment not completed | REXER';
+        document.querySelector('.tick').innerHTML = '!';
+        document.querySelector('.tick').style.cssText = 'background:rgba(255,142,122,.12);color:#FF8E7A';
+        document.querySelector('h1').textContent = 'Your payment didn’t go through.';
+        document.querySelector('h1 + p').textContent = 'No money was taken, or it will be returned automatically. You can try again or choose another payment method.';
+        document.querySelector('ol').hidden = true;
+        var back = document.querySelector('.btn--g'); back.textContent = 'Try again'; back.href = '../#pricing';
+      } else if (q.get('via') === 'paypal') {
+        document.querySelector('h1 + p').textContent = 'PayPal has emailed your receipt. We’ll message you on WhatsApp or email within 24 hours to start your website.';
+      }
       if (!id) return;
       var o = document.querySelector('[data-order]'); o.textContent = 'Order reference: ' + id; o.hidden = false;
       document.querySelector('[data-wa]').href = 'https://wa.me/94761411216?text=' + encodeURIComponent('Hi REXER, I just paid for a website. Order ' + id + '.');

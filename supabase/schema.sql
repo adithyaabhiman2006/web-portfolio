@@ -22,12 +22,13 @@ create table if not exists public.orders (
   plan                text not null,              -- starter | business | pro
   billing             text not null,              -- once | month
   payment             text not null,              -- deposit | full | monthly
+  method              text not null default 'payhere', -- payhere | paypal | bank
   currency            text not null,              -- LKR | USD
   amount              numeric(12,2) not null,     -- charged today (or per month)
   list_price          numeric(12,2) not null,     -- full package price at checkout time
   sale                boolean not null default false,
   first_name          text, last_name text, email text, phone text, business text,
-  status              text not null default 'pending', -- pending | paid | active | completed | failed | canceled | chargedback | subscription_canceled
+  status              text not null default 'pending', -- pending | awaiting_transfer | paid | active | completed | failed | canceled | chargedback | subscription_canceled
   payhere_payment_id  text,
   subscription_id     text
 );
@@ -57,3 +58,6 @@ alter table public.payments enable row level security;
 
 -- Belt and braces: make sure the public roles have no table privileges at all.
 revoke all on public.leads, public.orders, public.payments from anon, authenticated;
+
+-- If you created the tables before PayPal / bank transfer were added, this adds the new column:
+alter table public.orders add column if not exists method text not null default 'payhere';

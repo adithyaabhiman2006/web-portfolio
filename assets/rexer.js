@@ -194,49 +194,80 @@
     var timer = setInterval(tick, 1000); tick();
   }
 
-  /* ---------- Checkout dialog ---------- */
+  /* ---------- Checkout dialog: Bank transfer (LKR) / PayPal (USD) / Card via PayHere ---------- */
   var dlg = doc.querySelector('[data-pay]');
   if (!dlg || typeof dlg.showModal !== 'function') {
     // Very old browsers: fall back to the enquiry form
     doc.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { location.hash = 'contact'; }); });
     return;
   }
-  var form = dlg.querySelector('[data-pay-form]'), opts = dlg.querySelector('[data-pay-opts]');
+  var form = dlg.querySelector('[data-pay-form]'), opts = dlg.querySelector('[data-pay-opts]'), methodsBox = dlg.querySelector('[data-pay-methods]');
+  var bankView = dlg.querySelector('[data-pay-bank]');
   var status = dlg.querySelector('[data-pay-status]'), submit = form.querySelector('[type="submit"]');
-  var order = { plan: '', name: '', payment: 'deposit' };
+  var order = { plan: '', name: '', payment: 'deposit', method: '' };
   var say = function (msg, ok) { status.textContent = msg; status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error'); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
+  // Which methods are switched on (set in Vercel env vars). No backend -> none -> WhatsApp fallback.
+  var cfg = { payhere: false, paypal: false, paypal_once: false, bank: false };
+  if (location.protocol !== 'file:') {
+    fetch('/api/config/').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { cfg = Object.assign(cfg, j || {}); if (dlg.open) paint(); }).catch(function () {});
+  }
+  var methods = function () {
+    var all = {
+      bank: cfg.bank && { v: 'bank', t: 'Bank transfer', d: 'Sri Lankan bank, in LKR' },
+      payhere: cfg.payhere && { v: 'payhere', t: 'Card', d: 'Visa, Mastercard, Amex' },
+      paypal: (state.bill === 'month' ? cfg.paypal : cfg.paypal_once) && { v: 'paypal', t: 'PayPal', d: 'PayPal or card, in USD' }
+    };
+    var order_ = state.cur === 'LKR' ? ['bank', 'payhere', 'paypal'] : ['paypal', 'payhere', 'bank'];
+    return order_.map(function (k) { return all[k]; }).filter(Boolean);
+  };
+  var payCur = function () { return order.method === 'paypal' ? 'USD' : order.method === 'bank' ? 'LKR' : state.cur; };
   var full = function () {
     var card = plans.querySelector('[data-buy="' + order.plan + '"]').closest('.plan');
-    return priceOf(card.querySelector('[data-price]'), state.bill, state.cur);
+    return priceOf(card.querySelector('[data-price]'), state.bill, payCur());
   };
   var half = function () { return Math.ceil(full() / 2); };
-  var choices = function () {
-    if (state.bill === 'month') return [{ v: 'month', t: 'Monthly', d: money(full(), state.cur) + ' a month for 12 months' }];
-    return [
-      { v: 'deposit', t: '50% deposit', d: money(half(), state.cur) + ' now, the rest at launch' },
-      { v: 'full', t: 'Pay in full', d: money(full(), state.cur) + ' today' }
-    ];
-  };
-  var paint = function () {
-    var list = choices();
-    if (!list.some(function (c) { return c.v === order.payment; })) order.payment = list[0].v;
-    opts.innerHTML = list.map(function (c) {
-      return '<label class="pay__opt"><input type="radio" name="payment" value="' + c.v + '"' + (c.v === order.payment ? ' checked' : '') +
+  var radios = function (name, list, current) {
+    return list.map(function (c) {
+      return '<label class="pay__opt"><input type="radio" name="' + name + '" value="' + c.v + '"' + (c.v === current ? ' checked' : '') +
         '><span><strong>' + c.t + '</strong><small>' + c.d + '</small></span></label>';
     }).join('');
+  };
+  var paint = function () {
+    var ms = methods();
+    if (!ms.some(function (m) { return m.v === order.method; })) order.method = ms.length ? ms[0].v : '';
+    methodsBox.innerHTML = ms.length ? radios('method', ms, order.method) : '<p class="pay__none">Online payment is being set up. Message us on WhatsApp and we’ll send payment details.</p>';
+    submit.hidden = !ms.length;
+    if (!ms.length) { opts.innerHTML = ''; }
+    var cur = payCur();
+    var list = state.bill === 'month'
+      ? [{ v: 'month', t: 'Monthly', d: money(full(), cur) + ' a month for 12 months' }]
+      : [{ v: 'deposit', t: '50% deposit', d: money(half(), cur) + ' now, the rest at launch' }, { v: 'full', t: 'Pay in full', d: money(full(), cur) + ' today' }];
+    if (!list.some(function (c) { return c.v === order.payment; })) order.payment = list[0].v;
+    if (ms.length) opts.innerHTML = radios('payment', list, order.payment);
+
     var due = order.payment === 'deposit' ? half() : full();
     dlg.querySelector('[data-pay-plan]').textContent = order.name;
-    dlg.querySelector('[data-pay-total]').innerHTML = money(due, state.cur) + (state.bill === 'month' ? '<small>/mo</small>' : '');
-    dlg.querySelector('[data-pay-fine]').textContent = state.bill === 'month'
-      ? 'Your card is charged automatically every month for 12 months, with an email receipt each time.'
-      : order.payment === 'deposit'
-        ? 'We start as soon as the deposit clears. The remaining ' + money(full() - half(), state.cur) + ' is due when you approve the site.'
-        : 'One payment, no monthly fees.';
-    if (saleOn()) dlg.querySelector('[data-pay-fine]').textContent = 'Christmas sale price. ' + dlg.querySelector('[data-pay-fine]').textContent;
-    var msg = 'Hi REXER, I’d like the ' + order.name + ' package (' + (state.bill === 'month' ? 'monthly' : 'one-time') + ') and want to pay by bank transfer.';
+    dlg.querySelector('[data-pay-total]').innerHTML = money(due, cur) + (state.bill === 'month' ? '<small>/mo</small>' : '');
+    var fine;
+    if (order.method === 'bank') {
+      fine = state.bill === 'month'
+        ? 'Pay the first month now. Then set up a monthly standing order in your bank app with the same reference (we’ll remind you on WhatsApp).'
+        : 'You’ll see our account details and your order reference on the next screen.';
+    } else if (order.method === 'paypal') {
+      fine = (state.bill === 'month' ? 'PayPal charges you automatically every month for 12 months. Cancel any time in PayPal.' : 'You’ll log in to PayPal or pay with a card as a guest.') + ' Charged in USD.';
+    } else {
+      fine = state.bill === 'month' ? 'Your card is charged automatically every month for 12 months, with an email receipt each time.' : 'Secure card payment by PayHere.';
+    }
+    if (state.bill === 'once' && order.payment === 'deposit') fine += ' The remaining ' + money(full() - half(), cur) + ' is due when you approve the site.';
+    if (saleOn()) fine = 'Christmas sale price. ' + fine;
+    dlg.querySelector('[data-pay-fine]').textContent = fine;
+    dlg.querySelector('[data-pay-cta]').textContent = order.method === 'bank' ? 'Show bank details' : order.method === 'paypal' ? 'Continue to PayPal' : 'Continue to secure payment';
+    var msg = 'Hi REXER, I’d like the ' + order.name + ' package (' + (state.bill === 'month' ? 'monthly' : 'one-time') + ').';
     dlg.querySelector('[data-pay-wa]').href = 'https://wa.me/94761411216?text=' + encodeURIComponent(msg);
   };
+  methodsBox.addEventListener('change', function (e) { if (e.target.name === 'method') { order.method = e.target.value; paint(); } });
   opts.addEventListener('change', function (e) { if (e.target.name === 'payment') { order.payment = e.target.value; paint(); } });
 
   doc.querySelectorAll('[data-buy]').forEach(function (b) {
@@ -244,37 +275,59 @@
       order.plan = b.getAttribute('data-buy');
       order.name = b.closest('.plan').querySelector('.plan__name').textContent.trim();
       order.payment = state.bill === 'month' ? 'month' : 'deposit';
+      order.method = '';
       status.textContent = ''; status.className = 'form-status';
       submit.disabled = false;
+      form.hidden = false; bankView.hidden = true;
       paint();
       dlg.showModal();
     });
   });
-  dlg.querySelector('[data-pay-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelectorAll('[data-pay-close]').forEach(function (c) { c.addEventListener('click', function () { dlg.close(); }); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  var showBank = function (j) {
+    var rows = [['Bank', j.bank.bank], ['Branch', j.bank.branch], ['Account name', j.bank.account_name], ['Account number', j.bank.account_number, true],
+      ['Amount', money(j.amount, 'LKR') + (j.monthly ? ' (first month)' : '')], ['Reference', j.order_id, true]];
+    bankView.querySelector('[data-bank-list]').innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
+      return '<div><dt>' + r[0] + '</dt><dd><span>' + esc(r[1]) + '</span>' + (r[2] ? '<button type="button" class="bank__copy" data-copy="' + esc(r[1]) + '">Copy</button>' : '') + '</dd></div>';
+    }).join('');
+    bankView.querySelector('[data-bank-note]').textContent = j.monthly
+      ? 'For the next 11 months, set up a monthly standing order for ' + money(j.amount, 'LKR') + ' with reference ' + j.order_id + ', or pay each month when we remind you.'
+      : 'Put ' + j.order_id + ' in the transfer remarks or reference field.';
+    bankView.querySelector('[data-bank-wa]').href = 'https://wa.me/94761411216?text=' + encodeURIComponent('Hi REXER, I paid ' + money(j.amount, 'LKR') + ' by bank transfer. Order ' + j.order_id + '. Payment slip attached.');
+    form.hidden = true; bankView.hidden = false;
+  };
+  bankView.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b || !navigator.clipboard) return;
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!order.method) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    var d = new FormData(form), body = { plan: order.plan, billing: state.bill, currency: state.cur, payment: order.payment };
+    var d = new FormData(form), body = { plan: order.plan, billing: state.bill, currency: state.cur, payment: order.payment, method: order.method };
     ['first_name', 'last_name', 'email', 'phone', 'business'].forEach(function (k) { body[k] = d.get(k); });
-    submit.disabled = true; say('Preparing secure checkout…', true);
+    submit.disabled = true; say(order.method === 'bank' ? 'Saving your order…' : 'Preparing secure checkout…', true);
     fetch('/api/checkout/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok || !res.j.action) {
-          submit.disabled = false;
-          say(res.j.fallback
-            ? 'Card payment is being set up. Please message us on WhatsApp and we’ll send a payment link or bank details.'
-            : (res.j.error || 'Something went wrong. Please try again or message us on WhatsApp.'), false);
+        var j = res.j || {};
+        if (res.ok && j.bank) { submit.disabled = false; status.textContent = ''; showBank(j); return; }
+        if (res.ok && j.redirect) { say('Taking you to PayPal…', true); location.href = j.redirect; return; }
+        if (res.ok && j.action) {
+          say('Taking you to PayHere…', true);
+          var f = doc.createElement('form'); f.method = 'POST'; f.action = j.action; f.hidden = true;
+          Object.keys(j.fields).forEach(function (k) {
+            var i = doc.createElement('input'); i.type = 'hidden'; i.name = k; i.value = j.fields[k]; f.appendChild(i);
+          });
+          doc.body.appendChild(f); f.submit();
           return;
         }
-        say('Taking you to PayHere…', true);
-        var f = doc.createElement('form'); f.method = 'POST'; f.action = res.j.action; f.hidden = true;
-        Object.keys(res.j.fields).forEach(function (k) {
-          var i = doc.createElement('input'); i.type = 'hidden'; i.name = k; i.value = res.j.fields[k]; f.appendChild(i);
-        });
-        doc.body.appendChild(f); f.submit();
+        submit.disabled = false;
+        say(j.error || 'Something went wrong. Please try again or message us on WhatsApp.', false);
       })
       .catch(function () { submit.disabled = false; say('Network error. Please try again or message us on WhatsApp.', false); });
   });

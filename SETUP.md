@@ -24,7 +24,33 @@ So you get an email the moment someone sends an enquiry or pays.
 1. resend.com > sign up (free: 3,000 emails/month) > API Keys > create one.
 2. Until you verify your own domain in Resend, alerts can only go to the email you signed up with.
 
-## 4. PayHere (takes the money)
+## 4. Payment methods
+
+The checkout only shows the methods you've switched on, so you can start with just bank transfer and PayPal and add PayHere later.
+
+### 4a. Bank transfer (Sri Lankan clients, LKR). Works today, no approval needed
+
+Add your account details as Vercel environment variables (they never appear in the code or on GitHub):
+`BANK_NAME` (e.g. Commercial Bank), `BANK_BRANCH`, `BANK_ACCOUNT_NAME`, `BANK_ACCOUNT_NUMBER`.
+
+After filling in their details, the client sees your account, the amount in LKR and an order reference, then sends you the slip on WhatsApp. The order is saved as `awaiting_transfer`. When the money arrives, change its status to `paid` in the Supabase Table Editor.
+For monthly plans, the client pays the first month and sets up a monthly standing order with the same reference (or you remind them each month).
+
+### 4b. PayPal (foreign clients, USD)
+
+1. Make a **Business** PayPal account at paypal.com/lk and link it to a partner bank (BOC, Commercial Bank or Sampath) so you can receive and withdraw money.
+2. developer.paypal.com > log in > Apps & Credentials > **Create App**. Copy the **Client ID** and **Secret**. (The Sandbox tab is for testing; the Live tab is for real money.)
+3. Vercel env vars: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, and `PAYPAL_SANDBOX=true` while testing.
+   One-time payments work immediately.
+4. Monthly subscriptions need plans created once. In Git Bash, in the project folder:
+   ```
+   PAYPAL_CLIENT_ID=xxx PAYPAL_CLIENT_SECRET=yyy PAYPAL_SANDBOX=true node scripts/paypal-setup.js
+   ```
+   It prints a line of JSON. Paste it into Vercel as `PAYPAL_PLANS`. Do it again with live credentials (and no `PAYPAL_SANDBOX`) when you go live, and again whenever monthly prices or sales change.
+5. PayPal can't charge in LKR, so PayPal checkouts are always in USD.
+6. You'll see monthly PayPal payments in PayPal > Activity (only the first payment is recorded in Supabase).
+
+### 4c. PayHere (cards, LKR or USD). Add when approved
 
 1. payhere.lk > Sign up as a business (individuals can sign up with NIC + bank account). Wait for approval.
 2. Ask PayHere support to enable **Recurring Billing** (for monthly plans) and **USD / international cards**.
@@ -35,6 +61,10 @@ So you get an email the moment someone sends an enquiry or pays.
 
 | Name | Value |
 |---|---|
+| `BANK_NAME`, `BANK_BRANCH`, `BANK_ACCOUNT_NAME`, `BANK_ACCOUNT_NUMBER` | your Sri Lankan bank account (bank transfer) |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | from developer.paypal.com |
+| `PAYPAL_SANDBOX` | `true` while testing PayPal, then delete it |
+| `PAYPAL_PLANS` | the JSON printed by `scripts/paypal-setup.js` (monthly PayPal) |
 | `PAYHERE_MERCHANT_ID` | from PayHere (sandbox first) |
 | `PAYHERE_MERCHANT_SECRET` | from PayHere (sandbox first) |
 | `PAYHERE_SANDBOX` | `true` while testing, then delete it |
@@ -50,6 +80,8 @@ Redeploy after adding them (Deployments > ... > Redeploy).
 
 - [ ] Send the homepage contact form. A row appears in Supabase `leads` and you get an email.
 - [ ] Send a form on one demo, e.g. `/salon/`. A row appears with `site = salon`.
+- [ ] Bank transfer: buy a package, check the bank details and reference show, and that the order appears in Supabase as `awaiting_transfer`.
+- [ ] PayPal sandbox: buy one-time and monthly with a sandbox buyer account (developer.paypal.com > Sandbox accounts). You land on `/thanks/` and the order becomes `paid` or `active`.
 - [ ] Buy each package in sandbox with a PayHere test card: one-time deposit, one-time full, and monthly.
 - [ ] `orders` shows each one going from `pending` to `paid` (or `active` for monthly), and `payments` has a row.
 - [ ] The `/thanks/` page shows the order reference.

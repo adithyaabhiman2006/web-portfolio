@@ -70,4 +70,39 @@ async function alertEmail(subject, text) {
   } catch (e) { console.error('[resend] network', e.message); }
 }
 
-module.exports = { md5, clean, isEmail, body, sameOrigin, throttled, sb, supabaseReady, alertEmail };
+// ---- PayPal REST API (optional). PAYPAL_CLIENT_ID + PAYPAL_CLIENT_SECRET, PAYPAL_SANDBOX=true while testing. ----
+function paypalReady() { return !!(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET); }
+function paypalBase() {
+  return String(process.env.PAYPAL_SANDBOX || '').toLowerCase() === 'true' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+}
+let ppToken = null;
+async function paypal(path, method, payload, extraHeaders) {
+  if (!ppToken || ppToken.exp < Date.now() + 60000) {
+    const auth = Buffer.from(process.env.PAYPAL_CLIENT_ID + ':' + process.env.PAYPAL_CLIENT_SECRET).toString('base64');
+    const t = await fetch(paypalBase() + '/v1/oauth2/token', {
+      method: 'POST', headers: { Authorization: 'Basic ' + auth, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=client_credentials'
+    });
+    const tj = await t.json().catch(() => ({}));
+    if (!t.ok || !tj.access_token) throw new Error('PayPal auth failed: ' + t.status);
+    ppToken = { value: tj.access_token, exp: Date.now() + (Number(tj.expires_in) || 300) * 1000 };
+  }
+  const r = await fetch(paypalBase() + path, {
+    method,
+    headers: Object.assign({ Authorization: 'Bearer ' + ppToken.value, 'Content-Type': 'application/json' }, extraHeaders || {}),
+    body: payload ? JSON.stringify(payload) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) console.error('[paypal]', method, path, r.status, JSON.stringify(j).slice(0, 400));
+  return { ok: r.ok, status: r.status, data: j };
+}
+
+// ---- Bank transfer details (shown to the client at checkout). Set in Vercel env vars, not in code. ----
+function bankDetails() {
+  const d = {
+    bank: process.env.BANK_NAME, branch: process.env.BANK_BRANCH,
+    account_name: process.env.BANK_ACCOUNT_NAME, account_number: process.env.BANK_ACCOUNT_NUMBER
+  };
+  return d.bank && d.account_name && d.account_number ? d : null;
+}
+
+module.exports = { md5, clean, isEmail, body, sameOrigin, throttled, sb, supabaseReady, alertEmail, paypal, paypalReady, bankDetails };
