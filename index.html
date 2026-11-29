@@ -709,16 +709,31 @@
     </section>
 
     <!-- PRICING -->
+    <!-- EDIT prices: change the data-usd-* / data-lkr-* numbers here AND in api/_plans.js (that file is what PayHere actually charges). -->
     <section class="pricing" id="pricing">
       <div class="wrap">
         <header class="sec-head sec-head--center" data-reveal>
-          <p class="eyebrow">Launch pricing</p>
+          <p class="eyebrow">Pricing</p>
           <h2 class="h2">Big-agency quality. <span class="dim">Small-business prices.</span></h2>
-          <p class="lead">Fixed prices, no surprises. Pay once and own it, or spread it monthly with hosting and updates included.</p>
-          <div class="bill" role="group" aria-label="Billing">
-            <button type="button" class="bill__btn" data-bill="once" aria-pressed="true">Pay once</button>
-            <button type="button" class="bill__btn" data-bill="month" aria-pressed="false">Pay monthly</button>
-            <span class="bill__pill" aria-hidden="true"></span>
+          <p class="lead">Fixed prices, no surprises. Pay once and own it, or pay monthly with hosting, domain and updates included.</p>
+          <!-- EDIT sale: dates here must match api/_plans.js. After the end date the banner hides and regular prices return by themselves. -->
+          <div class="sale" data-sale data-sale-start="2026-11-29T00:00:00+05:30" data-sale-end="2026-12-31T23:59:59+05:30" hidden>
+            <p class="sale__tag"><i class="ph-light ph-gift" aria-hidden="true"></i> Christmas sale: <strong>20% off</strong> every package</p>
+            <div class="sale__clock" role="timer" aria-label="Time left in the Christmas sale">
+              <span><b data-t="d">00</b>days</span><span><b data-t="h">00</b>hrs</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>sec</span>
+            </div>
+            <p class="sale__end">Ends 31 December 2026, 11:59 pm Sri Lanka time. Monthly plans keep the sale price for all 12 months.</p>
+          </div>
+          <div class="bill-row">
+            <div class="bill" role="group" aria-label="Billing">
+              <button type="button" class="bill__btn" data-bill="once" aria-pressed="true">Pay once</button>
+              <button type="button" class="bill__btn" data-bill="month" aria-pressed="false">Pay monthly</button>
+              <span class="bill__pill" aria-hidden="true"></span>
+            </div>
+            <div class="cur-switch" role="group" aria-label="Currency">
+              <button type="button" data-cur="LKR" aria-pressed="false">LKR</button>
+              <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+            </div>
           </div>
         </header>
 
@@ -727,17 +742,19 @@
             <div class="plan__core">
               <h3 class="plan__name">Starter</h3>
               <p class="plan__for">A sharp one-page site to get you online this week.</p>
-              <p class="plan__price"><span class="cur">$</span><span data-once="199" data-month="19">199</span><span class="per" data-per></span></p>
-              <p class="plan__was" data-was>Usually $299</p>
+              <p class="plan__price"><span class="cur" data-cur-sym>$</span><span data-price data-usd-once="249" data-usd-month="29" data-lkr-once="69000" data-lkr-month="7900" data-sale-usd-once="199" data-sale-usd-month="23" data-sale-lkr-once="55000" data-sale-lkr-month="6300">249</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was hidden></p>
+              <p class="plan__sub" data-sub>One payment. The site is yours.</p>
               <ul class="plan__list" role="list">
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>One-page website, up to 6 sections</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Mobile-first, fast-loading design</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>WhatsApp, call and email buttons</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Contact form and Google Map</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Basic SEO setup</li>
-                <li><i class="ph-light ph-check" aria-hidden="true"></i>Live in 5 days</li>
+                <li><i class="ph-light ph-check" aria-hidden="true"></i>Live in 5 to 7 days</li>
               </ul>
-              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Starter">Choose Starter</a>
+              <button type="button" class="btn btn--ghost btn--block" data-buy="starter">Get Starter</button>
+              <a href="#contact" class="plan__ask" data-plan="Starter">Questions first? Ask us</a>
             </div>
           </article>
 
@@ -746,8 +763,9 @@
               <p class="plan__badge">Most popular</p>
               <h3 class="plan__name">Business</h3>
               <p class="plan__for">A full custom website that makes you look like the leader in your area.</p>
-              <p class="plan__price"><span class="cur">$</span><span data-once="399" data-month="35">399</span><span class="per" data-per></span></p>
-              <p class="plan__was" data-was>Usually $599</p>
+              <p class="plan__price"><span class="cur" data-cur-sym>$</span><span data-price data-usd-once="499" data-usd-month="49" data-lkr-once="139000" data-lkr-month="13900" data-sale-usd-once="399" data-sale-usd-month="39" data-sale-lkr-once="111000" data-sale-lkr-month="11100">499</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was hidden></p>
+              <p class="plan__sub" data-sub>One payment. The site is yours.</p>
               <ul class="plan__list" role="list">
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Starter</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Up to 5 pages</li>
@@ -757,10 +775,11 @@
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Google Business Profile setup</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>2 rounds of revisions</li>
               </ul>
-              <a href="#contact" class="btn btn--primary btn--block" data-plan="Business">
-                <span>Choose Business</span>
+              <button type="button" class="btn btn--primary btn--block" data-buy="business">
+                <span>Get Business</span>
                 <span class="btn__icon" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span>
-              </a>
+              </button>
+              <a href="#contact" class="plan__ask" data-plan="Business">Questions first? Ask us</a>
             </div>
           </article>
 
@@ -768,8 +787,9 @@
             <div class="plan__core">
               <h3 class="plan__name">Pro</h3>
               <p class="plan__for">For businesses ready to take bookings and orders online.</p>
-              <p class="plan__price"><span class="cur">$</span><span data-once="699" data-month="59">699</span><span class="per" data-per></span></p>
-              <p class="plan__was" data-was>Usually $999</p>
+              <p class="plan__price"><span class="cur" data-cur-sym>$</span><span data-price data-usd-once="899" data-usd-month="79" data-lkr-once="249000" data-lkr-month="21900" data-sale-usd-once="719" data-sale-usd-month="63" data-sale-lkr-once="199000" data-sale-lkr-month="17500">899</span><span class="per" data-per></span></p>
+              <p class="plan__was" data-was hidden></p>
+              <p class="plan__sub" data-sub>One payment. The site is yours.</p>
               <ul class="plan__list" role="list">
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Everything in Business</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Up to 10 pages</li>
@@ -779,31 +799,57 @@
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>Analytics dashboard</li>
                 <li><i class="ph-light ph-check" aria-hidden="true"></i>1 month of free support</li>
               </ul>
-              <a href="#contact" class="btn btn--ghost btn--block" data-plan="Pro">Choose Pro</a>
+              <button type="button" class="btn btn--ghost btn--block" data-buy="pro">Get Pro</button>
+              <a href="#contact" class="plan__ask" data-plan="Pro">Questions first? Ask us</a>
             </div>
           </article>
         </div>
 
         <ul class="assure" role="list" data-reveal>
           <li><i class="ph-light ph-eye" aria-hidden="true"></i><span><strong>Free homepage preview</strong>See your design before you commit.</span></li>
-          <li><i class="ph-light ph-hand-coins" aria-hidden="true"></i><span><strong>50% now, 50% at launch</strong>Pay the rest only when you're happy.</span></li>
-          <li><i class="ph-light ph-globe-hemisphere-west" aria-hidden="true"></i><span><strong>Clients worldwide</strong>Card, PayPal, Wise or bank transfer.</span></li>
+          <li><i class="ph-light ph-hand-coins" aria-hidden="true"></i><span><strong>50% now, 50% at launch</strong>Or pay in full, or monthly. Your choice.</span></li>
+          <li><i class="ph-light ph-lock-simple" aria-hidden="true"></i><span><strong>Secure checkout by PayHere</strong>Visa, Mastercard, Amex, Genie, eZ Cash and bank apps.</span></li>
         </ul>
 
         <div class="addons" data-reveal>
           <h3 class="addons__title">Add-ons</h3>
           <ul class="addons__list" role="list">
-            <li><span>Extra page</span><b>$39</b></li>
-            <li><span>Logo design</span><b>$69</b></li>
-            <li><span>Copywriting, per page</span><b>$29</b></li>
-            <li><span>Online booking (Starter or Business)</span><b>$99</b></li>
-            <li><span>Second language</span><b>$79</b></li>
-            <li><span>Care plan: updates, backups, priority support</span><b>$15<small>/mo</small></b></li>
+            <li><span>Extra page</span><b data-addon data-usd="39" data-lkr="9900">$39</b></li>
+            <li><span>Logo design</span><b data-addon data-usd="79" data-lkr="19900">$79</b></li>
+            <li><span>Copywriting, per page</span><b data-addon data-usd="29" data-lkr="7500">$29</b></li>
+            <li><span>Online booking (Starter or Business)</span><b data-addon data-usd="129" data-lkr="34900">$129</b></li>
+            <li><span>Second language (e.g. Sinhala or Tamil)</span><b data-addon data-usd="99" data-lkr="24900">$99</b></li>
+            <li><span>Care plan: hosting, updates, backups, support</span><b data-addon data-usd="15" data-lkr="3900" data-mo>$15<small>/mo</small></b></li>
           </ul>
         </div>
-        <p class="plans__note" data-reveal data-bill-note>Prices in USD. One-time prices are yours to own; hosting can be free and a domain is about $12 a year. Local pricing in LKR on request.</p>
+        <p class="plans__note" data-reveal data-bill-note></p>
       </div>
     </section>
+
+    <!-- CHECKOUT (opened by the "Get ..." buttons; payment handled by PayHere via api/checkout.js) -->
+    <dialog class="pay" data-pay aria-labelledby="pay-title">
+      <form class="pay__core" data-pay-form novalidate>
+        <button type="button" class="pay__close" data-pay-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
+        <p class="eyebrow">Checkout</p>
+        <h2 class="pay__title" id="pay-title"><span data-pay-plan>Business</span> website</h2>
+        <div class="pay__opts" data-pay-opts role="radiogroup" aria-label="How do you want to pay?"></div>
+        <div class="pay__grid">
+          <div class="field"><label for="p-first">First name</label><input id="p-first" name="first_name" autocomplete="given-name" required></div>
+          <div class="field"><label for="p-last">Last name</label><input id="p-last" name="last_name" autocomplete="family-name" required></div>
+          <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="p-phone">Phone / WhatsApp</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" required minlength="7"></div>
+          <div class="field field--full"><label for="p-biz">Business name</label><input id="p-biz" name="business" autocomplete="organization"></div>
+        </div>
+        <div class="pay__total"><span>Due today</span><strong data-pay-total>$499</strong></div>
+        <p class="pay__fine" data-pay-fine></p>
+        <button type="submit" class="btn btn--primary btn--block">
+          <span data-pay-cta>Continue to secure payment</span>
+          <span class="btn__icon" aria-hidden="true"><i class="ph-light ph-lock-simple"></i></span>
+        </button>
+        <p class="form-status" data-pay-status role="status" aria-live="polite"></p>
+        <p class="pay__alt">Prefer bank transfer? <a class="u" href="https://wa.me/94761411216" target="_blank" rel="noopener" data-pay-wa>Message us on WhatsApp</a> and we'll send the details.</p>
+      </form>
+    </dialog>
 
     <!-- ABOUT -->
     <section class="about" id="about">
@@ -845,7 +891,7 @@
           </details>
           <details class="qa">
             <summary>Do I have to pay for hosting?<i class="ph-light ph-plus" aria-hidden="true"></i></summary>
-            <div class="qa__a"><p>Usually not. Sites like these can be hosted free on GitHub Pages or Netlify. You only pay for a domain name (around $10 to $15 a year) if you want your own address.</p></div>
+            <div class="qa__a"><p>On a one-time package, usually not: sites like these can be hosted free on Vercel, Netlify or GitHub Pages, and you only pay for a domain (about LKR 3,000 to 5,000 or $10 to $15 a year). Monthly plans include hosting and your domain.</p></div>
           </details>
           <details class="qa">
             <summary>Can I update the site myself?<i class="ph-light ph-plus" aria-hidden="true"></i></summary>
@@ -856,8 +902,12 @@
             <div class="qa__a"><p>Yes. Everything happens online over WhatsApp, email and video calls, so we can work with businesses anywhere.</p></div>
           </details>
           <details class="qa">
-            <summary>How do payments work?<i class="ph-light ph-plus" aria-hidden="true"></i></summary>
-            <div class="qa__a"><p>50% to start and 50% when you are happy and the site goes live.</p></div>
+            <summary>What happens after 12 months on a monthly plan?<i class="ph-light ph-plus" aria-hidden="true"></i></summary>
+            <div class="qa__a"><p>The payments stop and the site is yours. You can keep hosting, backups and updates with the care plan (LKR 3,900 or $15 a month), or take the files and host them yourself. Monthly plans have a 12-month minimum because the build cost is spread over that year.</p></div>
+          </details>
+          <details class="qa">
+            <summary>How do I pay?<i class="ph-light ph-plus" aria-hidden="true"></i></summary>
+            <div class="qa__a"><p>Pick a package and pay securely online through PayHere with Visa, Mastercard, Amex, Genie, eZ Cash or your bank app. One-time packages can be paid 50% now and 50% at launch, or in full. Monthly plans charge your card automatically each month for 12 months, and you get an email receipt every time. Bank transfer is fine too, just message us.</p></div>
           </details>
         </div>
       </div>
@@ -879,8 +929,8 @@
               </ul>
             </div>
 
-            <!-- EDIT: create a free form at formspree.io and replace YOUR_FORM_ID to receive messages directly -->
-            <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-contact data-mailto="rexerstudio.1@gmail.com" data-subject="New website enquiry">
+            <!-- Sent to /api/lead/ (saved in Supabase + email alert). See SECURITY.md / README for setup. -->
+            <form class="form" action="/api/lead/" method="POST" data-contact data-mailto="rexerstudio.1@gmail.com" data-subject="New website enquiry">
               <div class="field">
                 <label for="f-name">Your name</label>
                 <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -897,9 +947,9 @@
                 <label for="f-plan">Package</label>
                 <select id="f-plan" name="package">
                   <option>Not sure yet</option>
-                  <option>Starter ($199 or $19 a month)</option>
-                  <option>Business ($399 or $35 a month)</option>
-                  <option>Pro ($699 or $59 a month)</option>
+                  <option>Starter</option>
+                  <option>Business</option>
+                  <option>Pro</option>
                 </select>
               </div>
               <div class="field field--full">

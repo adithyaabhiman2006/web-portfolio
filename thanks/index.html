@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment received | REXER</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0A0A0B;--bg-2:#111113;--text:#EDEDE9;--muted:#9C9C96;--soft:#C9C9C3;--line:rgba(255,255,255,.1);--accent:#FF6B3D}
+    *{box-sizing:border-box;margin:0}
+    body{min-height:100dvh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(60% 50% at 50% 0%,rgba(255,107,61,.14),transparent 70%),var(--bg);color:var(--text);font:16px/1.6 'Hanken Grotesk',system-ui,sans-serif}
+    .card{width:min(560px,100%);padding:clamp(1.8rem,5vw,2.8rem);border-radius:28px;background:var(--bg-2);border:1px solid var(--line);display:grid;gap:1.1rem}
+    .tick{width:56px;height:56px;border-radius:99px;display:grid;place-items:center;background:rgba(126,226,168,.12);color:#7EE2A8;font-size:28px}
+    h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:450;font-size:clamp(1.8rem,5vw,2.4rem);letter-spacing:-.03em;line-height:1.1}
+    p{color:var(--soft)}
+    ol{display:grid;gap:.5rem;padding-left:1.2rem;color:var(--soft)}
+    .order{font-size:.88rem;color:var(--muted)}
+    .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+    a.btn{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:99px;font-weight:500;text-decoration:none}
+    .btn--p{background:var(--accent);color:#0A0A0B}
+    .btn--g{border:1px solid var(--line);color:var(--text)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="tick" aria-hidden="true">&#10003;</div>
+    <h1>Thank you. Your payment is on its way.</h1>
+    <p>PayHere has emailed your receipt. We'll message you on WhatsApp or email within 24 hours to start your website.</p>
+    <ol>
+      <li>Have your logo, photos, prices or menu, and contact details ready.</li>
+      <li>We'll send a homepage preview for your feedback.</li>
+      <li>Your site goes live once you're happy with it.</li>
+    </ol>
+    <p class="order" data-order hidden></p>
+    <div class="row">
+      <a class="btn btn--p" href="https://wa.me/94761411216" target="_blank" rel="noopener" data-wa>Message us on WhatsApp</a>
+      <a class="btn btn--g" href="../">Back to REXER</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var id = (new URLSearchParams(location.search).get('order') || '').replace(/[^A-Z0-9]/gi, '').slice(0, 24);
+      if (!id) return;
+      var o = document.querySelector('[data-order]'); o.textContent = 'Order reference: ' + id; o.hidden = false;
+      document.querySelector('[data-wa]').href = 'https://wa.me/94761411216?text=' + encodeURIComponent('Hi REXER, I just paid for a website. Order ' + id + '.');
+    })();
+  </script>
+</body>
+</html>

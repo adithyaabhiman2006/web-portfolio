@@ -59,11 +59,9 @@ The homepage is branded **REXER** (Adithya Abhiman), with contact details filled
 studio email rexerstudio.1@gmail.com,
 WhatsApp +94 76 141 1216, Instagram @rexer.store01 and GitHub.
 
-Still to do (search `index.html` for `EDIT:`):
+Optional: put your photo in the About section by replacing the logo inside `.portrait__core` with `<img src="assets/adithya.jpg" alt="Adithya Abhiman">`.
 
-1. **Photo**: in the About section, replace the "AA" placeholder block with `<img src="assets/adithya.jpg" alt="Adithya Abhiman">` inside `.portrait__core`.
-2. **Formspree**: replace `YOUR_FORM_ID` so form messages arrive directly (until then the form opens the visitor's email app addressed to rexerstudio.1@gmail.com).
-3. **Prices**: change the amounts in the Pricing section and the matching options in the form's Package dropdown.
+**Prices and sales**: change them in the Pricing section of `index.html` **and** in `api/_plans.js` (that file is what customers are actually charged). See SETUP.md > Running sales.
 
 **New screenshots**: if a demo changes, re-capture `assets/shots/<site>-desk.jpg` (1440x900), `<site>-inner.jpg` (1440x900) and `<site>-phone.jpg` (390x844 at 2x).
 
@@ -77,12 +75,13 @@ All text, prices, opening hours and contact details are in that folder's `index.
 - **WhatsApp button:** change the number in the `https://wa.me/<number>?text=...` link at the bottom of the page.
 - **SEO:** update `<title>`, `<meta name="description">` and the `og:` tags in the `<head>`.
 
-### Contact forms (Formspree or email fallback)
+### Contact forms
 
-Every form posts to `https://formspree.io/f/YOUR_FORM_ID`.
+Every form posts to `/api/lead/`, which saves the message in Supabase (`leads` table, `site` = the folder name) and emails you (see SETUP.md).
 
-- **Without setup**, the form opens the visitor's email app with the message pre-filled, addressed to the form's `data-mailto` email.
-- **To receive messages directly**, create a free form at [formspree.io](https://formspree.io), copy its ID and replace `YOUR_FORM_ID`. The form then sends in the background and shows a thank-you message.
+- **No backend available** (opened as a file, or hosted without `/api`): the form opens the visitor's email app with the message pre-filled, addressed to the form's `data-mailto` email.
+- **Handing a demo to a client who hosts elsewhere**: set `action="https://formspree.io/f/<their id>"` and it sends through Formspree instead.
+- Spam guards (hidden honeypot field, time-to-fill check) are added automatically by `main.js`.
 
 ### Shared behaviour (`main.js`)
 
@@ -96,7 +95,7 @@ Features switch on through HTML attributes:
 | `data-count="1200" data-suffix="+"` | Animated counter |
 | `data-tabs` with `role="tab"` / `role="tabpanel"` | Accessible tabs (restaurant menu) |
 | `data-lightbox` on a gallery link | Image lightbox (keyboard: ← → Esc) |
-| `form[data-contact]` | Formspree / mailto form handling |
+| `form[data-contact]` | Form sending (`/api/lead/`, Formspree or mailto fallback) |
 | `data-year` | Current year |
 
 If you change `_shared/base.css` or `_shared/main.js`, copy them into each demo folder:
@@ -129,3 +128,17 @@ python -m http.server 8000
 
 
 Every demo footer has a small "Website by REXER" badge linking back to the studio portfolio (styles in `_shared/base.css`).
+
+## Payments (PayHere)
+
+Clients pay from the pricing section: **Get Starter / Business / Pro** opens a checkout, then PayHere takes the card.
+
+- One-time packages: 50% deposit or pay in full.
+- Monthly plans: PayHere charges the card automatically every month for 12 months (`recurrence: 1 Month`, `duration: 1 Year`).
+- Prices shown on the page live in `index.html` (`data-usd-once`, `data-lkr-month`, ...). Prices actually charged live in `api/_plans.js`. Change both together.
+
+Files: `api/checkout.js` signs each checkout and saves the order, `api/payhere-notify.js` verifies PayHere's payment confirmations and updates the order, `api/lead.js` receives every contact form (homepage and all demos), `api/_lib.js` holds the shared Supabase/email/security helpers, `supabase/schema.sql` creates the database tables, and `thanks/` is the page clients land on after paying.
+
+### Turning it on
+
+See **SETUP.md** for the full go-live checklist (Vercel, Supabase, PayHere, email alerts, Cloudflare, testing, sales, and handing templates to clients).

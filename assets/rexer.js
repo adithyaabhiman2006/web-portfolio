@@ -51,31 +51,43 @@
     });
   });
 
-  /* Contact form: Formspree when configured, otherwise opens the visitor's email app */
+  /* Contact form: posts to /api/lead/ (saved in Supabase + email alert). Falls back to the visitor's email app
+     when the backend isn't available (opened from a file, or hosted without /api). */
+  var loadedAt = Date.now();
   doc.querySelectorAll('form[data-contact]').forEach(function (form) {
     var status = form.querySelector('[data-form-status]');
     var say = function (msg, ok) { if (status) { status.textContent = msg; status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error'); } };
+    var hp = doc.createElement('input');
+    hp.type = 'text'; hp.name = '_hp'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+    hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+    form.appendChild(hp);
+    var mail = form.getAttribute('data-mailto');
+    var mailto = function (data) {
+      var lines = [];
+      data.forEach(function (v, k) { if (k.charAt(0) !== '_' && v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
+      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || 'Website enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
+      say('Opening your email app. If nothing happens, email ' + mail + '.', true);
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var data = new FormData(form);
+      if (data.get('_hp')) return;
       var action = form.getAttribute('action') || '';
-      var mail = form.getAttribute('data-mailto');
-      if (action.indexOf('YOUR_FORM_ID') !== -1 || action.indexOf('formspree.io') === -1) {
-        var lines = [];
-        data.forEach(function (v, k) { if (k.charAt(0) !== '_' && v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
-        window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || 'Website enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
-        say('Opening your email app. If nothing happens, email ' + mail + '.', true);
-        return;
-      }
+      if (action.indexOf('/api/') !== 0 || location.protocol === 'file:') { mailto(data); return; }
+      var fields = {};
+      data.forEach(function (v, k) { if (k.charAt(0) !== '_' && typeof v === 'string') fields[k] = v; });
       var btn = form.querySelector('[type="submit"]');
       if (btn) btn.disabled = true;
-      fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      say('Sending…', true);
+      fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ site: 'rexer', subject: form.getAttribute('data-subject') || '', fields: fields, _hp: '', _t: loadedAt }) })
         .then(function (r) {
-          if (r.ok) { form.reset(); say('Thank you. Your message is on its way and I will reply within 24 hours.', true); }
-          else { say('Sorry, that did not send. Please try again or message me on WhatsApp.', false); }
+          if (r.ok) { form.reset(); say('Thank you. Your message is on its way and we will reply within 24 hours.', true); return; }
+          if (r.status === 404 || r.status === 405 || r.status === 503) { mailto(data); return; }
+          return r.json().catch(function () { return {}; }).then(function (j) { say(j.error || 'Sorry, that did not send. Please try again or message us on WhatsApp.', false); });
         })
-        .catch(function () { say('Network error. Please try again or message me on WhatsApp.', false); })
+        .catch(function () { say('Network error. Please try again or message us on WhatsApp.', false); })
         .finally(function () { if (btn) btn.disabled = false; });
     });
   });
@@ -100,28 +112,172 @@
   });
 })();
 
-/* ================= Pricing: pay once / pay monthly ================= */
+/* ================= Pricing: pay once / monthly, LKR / USD, PayHere checkout ================= */
 (function () {
-  var doc = document, btns = doc.querySelectorAll('[data-bill]'), plans = doc.querySelector('[data-plans]');
-  if (!btns.length || !plans) return;
-  var note = doc.querySelector('[data-bill-note]'), group = btns[0].parentNode;
-  var notes = {
-    once: 'Prices in USD. One-time prices are yours to own; hosting can be free and a domain is about $12 a year. Local pricing in LKR on request.',
-    month: 'Monthly plans run for 12 months and include hosting, your domain, small updates and backups. Then keep it for $15 a month, or own it outright.'
+  var doc = document, plans = doc.querySelector('[data-plans]');
+  if (!plans) return;
+  var billBtns = doc.querySelectorAll('[data-bill]'), curBtns = doc.querySelectorAll('[data-cur]');
+  var note = doc.querySelector('[data-bill-note]'), group = billBtns.length ? billBtns[0].parentNode : null;
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var saved = null; try { saved = localStorage.getItem('rx-cur'); } catch (e) {}
+  var state = { bill: 'once', cur: saved || (tz === 'Asia/Colombo' ? 'LKR' : 'USD') };
+
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var money = function (n, cur) { return (cur === 'LKR' ? 'Rs ' : '$') + fmt(n); };
+  /* Christmas (or any) sale: dates live on [data-sale]; the server (api/_plans.js) decides the real charge. */
+  var saleBox = doc.querySelector('[data-sale]');
+  var saleStart = saleBox ? Date.parse(saleBox.getAttribute('data-sale-start')) : NaN;
+  var saleEnd = saleBox ? Date.parse(saleBox.getAttribute('data-sale-end')) : NaN;
+  var saleOn = function () { var t = Date.now(); return !isNaN(saleEnd) && t >= saleStart && t <= saleEnd; };
+  var regularOf = function (el, bill, cur) { return +el.getAttribute('data-' + cur.toLowerCase() + '-' + bill); };
+  var priceOf = function (el, bill, cur) {
+    var sp = el.getAttribute('data-sale-' + cur.toLowerCase() + '-' + bill);
+    return saleOn() && sp ? +sp : regularOf(el, bill, cur);
   };
-  var set = function (mode) {
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bill') === mode)); });
-    group.setAttribute('data-mode', mode);
-    plans.querySelectorAll('[data-once]').forEach(function (el) {
-      var to = +el.getAttribute('data-' + mode), from = +el.textContent || 0, t0 = performance.now();
-      var step = function (now) { var p = Math.min((now - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+  var notes = {
+    once: {
+      USD: 'Prices in USD. Pay 50% now and 50% at launch, or in full. The site is yours to keep; hosting can be free and a domain is about $12 a year.',
+      LKR: 'Prices in Sri Lankan rupees. Pay 50% now and 50% at launch, or in full. The site is yours to keep; hosting can be free and a .com domain is about Rs 4,000 a year.'
+    },
+    month: 'Monthly plans are billed automatically to your card for 12 months and include hosting, your domain, small updates and backups. After that, the site is yours.'
+  };
+
+  var render = function (animate) {
+    billBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bill') === state.bill)); });
+    curBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cur') === state.cur)); });
+    if (group) group.setAttribute('data-mode', state.bill);
+    plans.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = state.cur === 'LKR' ? 'Rs' : '$'; });
+    plans.querySelectorAll('[data-price]').forEach(function (el) {
+      var to = priceOf(el, state.bill, state.cur), from = +(el.textContent.replace(/[^0-9]/g, '')) || 0, t0 = performance.now();
+      if (!animate) { el.textContent = fmt(to); return; }
+      var step = function (now) { var p = Math.min((now - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
-    plans.querySelectorAll('[data-per]').forEach(function (el) { el.textContent = mode === 'month' ? '/mo' : ''; });
-    plans.querySelectorAll('[data-was]').forEach(function (el) { el.style.visibility = mode === 'month' ? 'hidden' : ''; });
-    if (note) note.textContent = notes[mode];
+    plans.querySelectorAll('[data-per]').forEach(function (el) { el.textContent = state.bill === 'month' ? '/mo' : ''; });
+    var on = saleOn();
+    plans.querySelectorAll('[data-was]').forEach(function (el) {
+      var pe = el.parentNode.querySelector('[data-price]');
+      el.hidden = !on;
+      if (on) el.innerHTML = 'Regular <s>' + money(regularOf(pe, state.bill, state.cur), state.cur) + (state.bill === 'month' ? '/mo' : '') + '</s> · save ' + money(regularOf(pe, state.bill, state.cur) - priceOf(pe, state.bill, state.cur), state.cur) + (state.bill === 'month' ? '/mo' : '');
+    });
+    plans.querySelectorAll('[data-sub]').forEach(function (el) { el.textContent = state.bill === 'month' ? '12 months, then it’s yours. Hosting included.' : 'One payment. The site is yours.'; });
+    doc.querySelectorAll('[data-addon]').forEach(function (el) {
+      var n = +el.getAttribute('data-' + state.cur.toLowerCase());
+      el.innerHTML = money(n, state.cur) + (el.hasAttribute('data-mo') ? '<small>/mo</small>' : '');
+    });
+    if (note) note.textContent = state.bill === 'month' ? notes.month : notes.once[state.cur];
   };
-  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-bill')); }); });
+  billBtns.forEach(function (b) { b.addEventListener('click', function () { state.bill = b.getAttribute('data-bill'); render(true); }); });
+  curBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cur = b.getAttribute('data-cur');
+      try { localStorage.setItem('rx-cur', state.cur); } catch (e) {}
+      render(true);
+    });
+  });
+  render(false);
+
+  /* Countdown: ticks every second; at zero the banner hides and regular prices return. */
+  if (saleBox && saleOn()) {
+    saleBox.hidden = false;
+    var cells = {}; saleBox.querySelectorAll('[data-t]').forEach(function (el) { cells[el.getAttribute('data-t')] = el; });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var left = Math.max(0, saleEnd - Date.now());
+      if (!left) { clearInterval(timer); saleBox.hidden = true; render(true); return; }
+      var sec = Math.floor(left / 1000);
+      cells.d.textContent = pad(Math.floor(sec / 86400));
+      cells.h.textContent = pad(Math.floor(sec % 86400 / 3600));
+      cells.m.textContent = pad(Math.floor(sec % 3600 / 60));
+      cells.s.textContent = pad(sec % 60);
+    };
+    var timer = setInterval(tick, 1000); tick();
+  }
+
+  /* ---------- Checkout dialog ---------- */
+  var dlg = doc.querySelector('[data-pay]');
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    // Very old browsers: fall back to the enquiry form
+    doc.querySelectorAll('[data-buy]').forEach(function (b) { b.addEventListener('click', function () { location.hash = 'contact'; }); });
+    return;
+  }
+  var form = dlg.querySelector('[data-pay-form]'), opts = dlg.querySelector('[data-pay-opts]');
+  var status = dlg.querySelector('[data-pay-status]'), submit = form.querySelector('[type="submit"]');
+  var order = { plan: '', name: '', payment: 'deposit' };
+  var say = function (msg, ok) { status.textContent = msg; status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error'); };
+
+  var full = function () {
+    var card = plans.querySelector('[data-buy="' + order.plan + '"]').closest('.plan');
+    return priceOf(card.querySelector('[data-price]'), state.bill, state.cur);
+  };
+  var half = function () { return Math.ceil(full() / 2); };
+  var choices = function () {
+    if (state.bill === 'month') return [{ v: 'month', t: 'Monthly', d: money(full(), state.cur) + ' a month for 12 months' }];
+    return [
+      { v: 'deposit', t: '50% deposit', d: money(half(), state.cur) + ' now, the rest at launch' },
+      { v: 'full', t: 'Pay in full', d: money(full(), state.cur) + ' today' }
+    ];
+  };
+  var paint = function () {
+    var list = choices();
+    if (!list.some(function (c) { return c.v === order.payment; })) order.payment = list[0].v;
+    opts.innerHTML = list.map(function (c) {
+      return '<label class="pay__opt"><input type="radio" name="payment" value="' + c.v + '"' + (c.v === order.payment ? ' checked' : '') +
+        '><span><strong>' + c.t + '</strong><small>' + c.d + '</small></span></label>';
+    }).join('');
+    var due = order.payment === 'deposit' ? half() : full();
+    dlg.querySelector('[data-pay-plan]').textContent = order.name;
+    dlg.querySelector('[data-pay-total]').innerHTML = money(due, state.cur) + (state.bill === 'month' ? '<small>/mo</small>' : '');
+    dlg.querySelector('[data-pay-fine]').textContent = state.bill === 'month'
+      ? 'Your card is charged automatically every month for 12 months, with an email receipt each time.'
+      : order.payment === 'deposit'
+        ? 'We start as soon as the deposit clears. The remaining ' + money(full() - half(), state.cur) + ' is due when you approve the site.'
+        : 'One payment, no monthly fees.';
+    if (saleOn()) dlg.querySelector('[data-pay-fine]').textContent = 'Christmas sale price. ' + dlg.querySelector('[data-pay-fine]').textContent;
+    var msg = 'Hi REXER, I’d like the ' + order.name + ' package (' + (state.bill === 'month' ? 'monthly' : 'one-time') + ') and want to pay by bank transfer.';
+    dlg.querySelector('[data-pay-wa]').href = 'https://wa.me/94761411216?text=' + encodeURIComponent(msg);
+  };
+  opts.addEventListener('change', function (e) { if (e.target.name === 'payment') { order.payment = e.target.value; paint(); } });
+
+  doc.querySelectorAll('[data-buy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      order.plan = b.getAttribute('data-buy');
+      order.name = b.closest('.plan').querySelector('.plan__name').textContent.trim();
+      order.payment = state.bill === 'month' ? 'month' : 'deposit';
+      status.textContent = ''; status.className = 'form-status';
+      submit.disabled = false;
+      paint();
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('[data-pay-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var d = new FormData(form), body = { plan: order.plan, billing: state.bill, currency: state.cur, payment: order.payment };
+    ['first_name', 'last_name', 'email', 'phone', 'business'].forEach(function (k) { body[k] = d.get(k); });
+    submit.disabled = true; say('Preparing secure checkout…', true);
+    fetch('/api/checkout/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.action) {
+          submit.disabled = false;
+          say(res.j.fallback
+            ? 'Card payment is being set up. Please message us on WhatsApp and we’ll send a payment link or bank details.'
+            : (res.j.error || 'Something went wrong. Please try again or message us on WhatsApp.'), false);
+          return;
+        }
+        say('Taking you to PayHere…', true);
+        var f = doc.createElement('form'); f.method = 'POST'; f.action = res.j.action; f.hidden = true;
+        Object.keys(res.j.fields).forEach(function (k) {
+          var i = doc.createElement('input'); i.type = 'hidden'; i.name = k; i.value = res.j.fields[k]; f.appendChild(i);
+        });
+        doc.body.appendChild(f); f.submit();
+      })
+      .catch(function () { submit.disabled = false; say('Network error. Please try again or message us on WhatsApp.', false); });
+  });
 })();
 
 /* ================= Premium motion layer ================= */
