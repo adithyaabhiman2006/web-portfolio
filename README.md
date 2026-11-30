@@ -97,9 +97,10 @@ python scripts/shots-convert.py shots-png assets/shots/full      # writes salon-
 **It always degrades to a working page:**
 
 - Visitors with *reduce motion* turned on get no smooth scroll and no GSAP motion. Everything is shown at rest.
-- If GSAP or `motion.js` can't load (blocked, offline, an error), the page switches to the simple CSS reveals in `rexer.css` right away, or after 4.5 seconds at worst. Content is never left hidden.
+- If GSAP or `motion.js` can't load (blocked, offline, an error), the page switches to the simple CSS reveals in `rexer.css` right away. A script that is still downloading gets 7 seconds after the first paint before the page gives up on motion. Content is never left hidden.
+- The headline never waits for JavaScript: if `motion.js` hasn't taken over the hero 1.2 seconds after the first paint (3.5 seconds during the splash), the CSS entrance plays (class `hero-css`), and the rest of the page still gets the full motion when the scripts arrive.
 - Without WebGL the hero keeps its CSS glow.
-- State classes on `<html>`: `m3` (motion wanted), `m3-ready` (GSAP running), `m3-off` (using the CSS fallback).
+- State classes on `<html>`: `m3` (motion wanted), `m3-ready` (GSAP running), `m3-off` (using the CSS fallback), `hero-css` (the hero used its CSS entrance).
 
 The splash intro plays once per browser session. Add `?intro` to the URL to see it again, or `?nointro` to skip it.
 
