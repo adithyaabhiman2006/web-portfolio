@@ -38,9 +38,13 @@ All business names, people, addresses, phone numbers and emails in the demos are
 ```
 index.html            Portfolio homepage (REXER)
 assets/
-  rexer.css           Portfolio styles (colours and fonts in the :root block)
-  rexer.js            Portfolio behaviour: island nav, menu, reveals, form
+  rexer.css           Portfolio styles (colours and fonts in the :root block; the motion styles are the last block)
+  rexer.js            Portfolio behaviour: island nav, menu, reveals, pricing, checkout, form
+  motion.js           Homepage motion (GSAP + Lenis), see "Homepage motion" below
+  gl.js               Hero background: a WebGL contour field lit by the cursor
+  vendor/             Self-hosted GSAP 3.15 (core, ScrollTrigger, SplitText, Flip) and Lenis 1.3
   shots/*.jpg         Desktop, inner-section and phone screenshots of each demo
+  shots/full/*.jpg    Full-length screenshots that scroll inside the laptop and phone frames
   og-image.jpg        Social-share preview image
   favicon.svg
 salon/ restaurant/ hotel/ tuition/ gym/ dental/ cafe/ realestate/ photography/ boutique/ autocare/ law/ yoga/ travel/ pets/
@@ -49,6 +53,7 @@ salon/ restaurant/ hotel/ tuition/ gym/ dental/ cafe/ realestate/ photography/ b
   base.css, main.js   Shared base styles + behaviour (copied so each folder is self-contained)
   favicon.svg
 _shared/              Master copy of base.css and main.js (not published — Jekyll ignores folders starting with "_")
+scripts/              Developer tools, not deployed to Vercel: PayPal plan setup, screenshot capture
 ```
 
 Each demo folder is **self-contained** — you can copy one folder, rename the business and hand it to a client.
@@ -64,6 +69,41 @@ Optional: put your photo in the About section by replacing the logo inside `.por
 **Prices and sales**: change them in the Pricing section of `index.html` **and** in `api/_plans.js` (that file is what customers are actually charged). See SETUP.md > Running sales.
 
 **New screenshots**: if a demo changes, re-capture `assets/shots/<site>-desk.jpg` (1440x900), `<site>-inner.jpg` (1440x900) and `<site>-phone.jpg` (390x844 at 2x).
+Also refresh its full-length shots in `assets/shots/full/`, which scroll inside the device frames:
+
+```bash
+python -m http.server 8000                      # in one terminal, from the repo folder
+npm i --no-save playwright && npx playwright install chromium   # once
+node scripts/shots-capture.js shots-png desk salon               # 1440 wide, top 4500px of the page
+node scripts/shots-capture.js shots-png phone salon              # 390 wide at 2x (salon, restaurant, hotel, tuition and gym have phone shots)
+python scripts/shots-convert.py shots-png assets/shots/full      # writes salon-desk.jpg, salon-desk-520.jpg, salon-phone.jpg
+```
+
+## Homepage motion
+
+`assets/motion.js` adds the motion layer on top of the page. It uses GSAP (ScrollTrigger, SplitText, Flip) and Lenis smooth scrolling; `assets/gl.js` draws the hero background.
+
+| Where | What happens |
+|---|---|
+| Hero | Letters rise out of their words and "look big." swells. A contour-line field follows the cursor (a drifting light on touch screens). The copy drifts away as you scroll |
+| Showreel | All 25 demos on a curved 3D ribbon. Scrolling speeds it up; hovering or tabbing to a card stops it |
+| Work | Each case study recedes as the next one slides over it, and the site scrolls inside its laptop and phone screens. Clicking the preview opens the live site |
+| Style gallery | Hover a card to scroll through the whole page. The mood filters reflow the grid smoothly (Flip) |
+| Services | The phones fan out with scroll and show live screens. The WhatsApp booking chat, Google result and code editor play while they are on screen |
+| Process, Pricing | One rail fills across the steps (desktop). Plans deal in with depth; the sale countdown digits roll |
+| About, FAQ | The logo is brushed on with a light edge and the numbers count up. Answers open and close with their real height |
+| Footer, nav | The REXER mark is drawn across as the page ends. The nav pill slides to the hovered or current section; the bar tucks away while you read down and comes back when you scroll up. On desktop a small label next to the cursor says what a click does ("Open site", "View live") |
+
+**It always degrades to a working page:**
+
+- Visitors with *reduce motion* turned on get no smooth scroll and no GSAP motion. Everything is shown at rest.
+- If GSAP or `motion.js` can't load (blocked, offline, an error), the page switches to the simple CSS reveals in `rexer.css` right away, or after 4.5 seconds at worst. Content is never left hidden.
+- Without WebGL the hero keeps its CSS glow.
+- State classes on `<html>`: `m3` (motion wanted), `m3-ready` (GSAP running), `m3-off` (using the CSS fallback).
+
+The splash intro plays once per browser session. Add `?intro` to the URL to see it again, or `?nointro` to skip it.
+
+**Updating the libraries**: replace the files in `assets/vendor/`: `gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js` and `Flip.min.js` from the `gsap` npm package (`dist/`), and `lenis.min.js` from the `lenis` package (`dist/`). They are self-hosted because the Content-Security-Policy in `vercel.json` only allows scripts from this site.
 
 ## Editing a demo site
 
@@ -125,6 +165,7 @@ python -m http.server 8000
 
 - Photography: Unsplash contributors, used under the [Unsplash Licence](https://unsplash.com/license).
 - Fonts: [Google Fonts](https://fonts.google.com) (Open Font Licence).
+- Motion: [GSAP](https://gsap.com) (free under the GSAP Standard Licence) and [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Icons: [Phosphor](https://phosphoricons.com) (MIT).
 
 
 Every demo footer has a small "Website by REXER" badge linking back to the studio portfolio (styles in `_shared/base.css`).

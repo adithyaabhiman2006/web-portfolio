@@ -78,17 +78,25 @@
       var fields = {};
       data.forEach(function (v, k) { if (k.charAt(0) !== '_' && typeof v === 'string') fields[k] = v; });
       var btn = form.querySelector('[type="submit"]');
-      if (btn) btn.disabled = true;
+      if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
       say('Sending…', true);
       fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ site: 'rexer', subject: form.getAttribute('data-subject') || '', fields: fields, _hp: '', _t: loadedAt }) })
         .then(function (r) {
-          if (r.ok) { form.reset(); say('Thank you. Your message is on its way and we will reply within 24 hours.', true); return; }
+          if (r.ok) {
+            form.reset(); say('Thank you. Your message is on its way and we will reply within 24 hours.', true);
+            var ic = btn && btn.querySelector('.btn__icon i');
+            if (ic) {   /* the plane becomes a tick for a moment */
+              var was = ic.className; ic.className = 'ph-light ph-check';
+              setTimeout(function () { ic.className = was; }, 3200);
+            }
+            return;
+          }
           if (r.status === 404 || r.status === 405 || r.status === 503) { mailto(data); return; }
           return r.json().catch(function () { return {}; }).then(function (j) { say(j.error || 'Sorry, that did not send. Please try again or message us on WhatsApp.', false); });
         })
         .catch(function () { say('Network error. Please try again or message us on WhatsApp.', false); })
-        .finally(function () { if (btn) btn.disabled = false; });
+        .finally(function () { if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); } });
     });
   });
 
@@ -103,11 +111,14 @@
     chip.addEventListener('click', function () {
       var m = chip.getAttribute('data-mood-filter');
       chips.forEach(function (c) { var on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
-      cards.forEach(function (card) {
-        var show = m === 'all' || card.getAttribute('data-mood').split(' ').indexOf(m) > -1;
-        card.hidden = !show;
-        if (show) card.classList.add('is-visible');
-      });
+      var apply = function () {
+        cards.forEach(function (card) {
+          var show = m === 'all' || card.getAttribute('data-mood').split(' ').indexOf(m) > -1;
+          card.hidden = !show;
+          if (show) card.classList.add('is-visible');
+        });
+      };
+      if (window.RX_flip) window.RX_flip(apply); else apply();
     });
   });
 })();
@@ -182,14 +193,35 @@
     saleBox.hidden = false;
     var cells = {}; saleBox.querySelectorAll('[data-t]').forEach(function (el) { cells[el.getAttribute('data-t')] = el; });
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var put = function (el, v) {
+      if (el._v === v) return;
+      var old = el._v; el._v = v;
+      if (still || old === undefined || old.length !== v.length) { el.textContent = v; el._d = null; return; }
+      if (!el._d) {   /* first change: split into one rolling slot per digit */
+        el.textContent = '';
+        el._d = old.split('').map(function (ch) {
+          var d = doc.createElement('i'); d.className = 'dg';
+          var i = doc.createElement('i'); i.textContent = ch; d.appendChild(i); el.appendChild(d);
+          return d;
+        });
+      }
+      for (var k = 0; k < v.length; k++) {
+        if (old.charAt(k) === v.charAt(k)) continue;
+        var slot = el._d[k], prev = slot.lastChild, next = doc.createElement('i');
+        next.textContent = v.charAt(k); next.className = 'in';
+        if (prev) { prev.className = 'out'; setTimeout(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }.bind(null, prev), 650); }
+        slot.appendChild(next);
+      }
+    };
     var tick = function () {
       var left = Math.max(0, saleEnd - Date.now());
       if (!left) { clearInterval(timer); saleBox.hidden = true; render(true); return; }
       var sec = Math.floor(left / 1000);
-      cells.d.textContent = pad(Math.floor(sec / 86400));
-      cells.h.textContent = pad(Math.floor(sec % 86400 / 3600));
-      cells.m.textContent = pad(Math.floor(sec % 3600 / 60));
-      cells.s.textContent = pad(sec % 60);
+      put(cells.d, pad(Math.floor(sec / 86400)));
+      put(cells.h, pad(Math.floor(sec % 86400 / 3600)));
+      put(cells.m, pad(Math.floor(sec % 3600 / 60)));
+      put(cells.s, pad(sec % 60));
     };
     var timer = setInterval(tick, 1000); tick();
   }
@@ -342,10 +374,13 @@
   var lenis = null;
 
   /* ---------- Smooth scroll (Lenis) ---------- */
-  if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
-    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+  if (!reduce && (window.__lenis || window.Lenis)) {
+    lenis = window.__lenis;
+    if (!lenis) {   /* motion.js didn't load: run Lenis on its own loop */
+      lenis = window.__lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+      var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
     doc.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -488,6 +523,7 @@
       } else intro.classList.add('s-noflip');
       intro.classList.add('s-out');
       root.classList.add('intro-out');
+      try { window.dispatchEvent(new Event('rexer:intro-out')); } catch (e) {}
       setTimeout(function () {
         root.classList.remove('intro-run', 'intro-out');
         if (navLogo) navLogo.style.opacity = '';
@@ -549,7 +585,7 @@
       ticking = false;
       var max = doc.documentElement.scrollHeight - innerHeight;
       if (prog) prog.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
-      if (!desktop.matches || reduce) return;
+      if (!desktop.matches || reduce || root.classList.contains('m3-ready')) return;
       for (var i = 0; i < projects.length - 1; i++) {
         var cur = projects[i].getBoundingClientRect(), nxt = projects[i + 1].getBoundingClientRect();
         var overlap = Math.min(Math.max((cur.bottom - nxt.top) / cur.height, 0), 1);

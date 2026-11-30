@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="preload" as="image" href="assets/shots/hotel-desk.jpg">
   <link rel="stylesheet" href="assets/rexer.css">
-  <script>(function(d){d.classList.add('js');try{var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!/nointro/.test(q)&&(/[?&]intro/.test(q)||!sessionStorage.getItem('rexer-intro')))d.classList.add('intro-run')}catch(e){}})(document.documentElement)</script>
+  <script>(function(d){d.classList.add('js');try{var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('m3');var f=function(){if(!window.__m3)d.classList.add('m3-off')};setTimeout(f,4500);addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')f()},true)}if(!r&&!/nointro/.test(q)&&(/[?&]intro/.test(q)||!sessionStorage.getItem('rexer-intro')))d.classList.add('intro-run')}catch(e){}})(document.documentElement)</script>
   <link rel="preload" as="image" href="assets/rexer-logo.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"REXER","description":"Web design studio for small businesses: fast, custom, mobile-first websites.","url":"https://adithyaabhiman2006.github.io/web-portfolio/","logo":"https://adithyaabhiman2006.github.io/web-portfolio/assets/favicon-512.png","image":"https://adithyaabhiman2006.github.io/web-portfolio/assets/og-image.jpg","email":"rexerstudio.1@gmail.com","telephone":"+94761411216","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"LK"},"founder":{"@type":"Person","name":"Adithya Abhiman"},"sameAs":["https://www.instagram.com/rexer.store01/"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -126,6 +127,7 @@
     <section class="hero" id="top">
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+      <canvas class="hero__gl" data-hero-gl aria-hidden="true"></canvas>
       <div class="wrap hero__inner">
         <p class="pill pill--live"><span class="pill__dot" aria-hidden="true"></span>Available for new projects</p>
         <h1 class="hero__title" aria-label="Websites that make small businesses look big.">
@@ -226,8 +228,8 @@
                   <a href="salon/" class="link-arrow">Open live site <i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="project__media">
-                  <img class="project__desk" src="assets/shots/salon-desk.jpg" width="1440" height="900" alt="Velvet and Bloom homepage on desktop" loading="lazy">
-                  <img class="project__phone" src="assets/shots/salon-phone.jpg" width="780" height="1688" alt="Velvet and Bloom on a phone" loading="lazy">
+                  <div class="project__desk"><img src="assets/shots/salon-desk.jpg" width="1440" height="900" alt="Velvet and Bloom homepage on desktop" loading="lazy"></div>
+                  <div class="project__phone"><img src="assets/shots/salon-phone.jpg" width="780" height="1688" alt="Velvet and Bloom on a phone" loading="lazy"></div>
                 </div>
               </div>
             </div>
@@ -249,8 +251,8 @@
                   <a href="restaurant/" class="link-arrow">Open live site <i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="project__media">
-                  <img class="project__desk" src="assets/shots/restaurant-inner.jpg" width="1440" height="900" alt="Olea and Ember tabbed menu on desktop" loading="lazy">
-                  <img class="project__phone" src="assets/shots/restaurant-phone.jpg" width="780" height="1688" alt="Olea and Ember on a phone" loading="lazy">
+                  <div class="project__desk"><img src="assets/shots/restaurant-desk.jpg" width="1440" height="900" alt="Olea and Ember homepage on desktop" loading="lazy"></div>
+                  <div class="project__phone"><img src="assets/shots/restaurant-phone.jpg" width="780" height="1688" alt="Olea and Ember on a phone" loading="lazy"></div>
                 </div>
               </div>
             </div>
@@ -272,8 +274,8 @@
                   <a href="hotel/" class="link-arrow">Open live site <i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="project__media">
-                  <img class="project__desk" src="assets/shots/hotel-desk.jpg" width="1440" height="900" alt="Aurelia Cove homepage on desktop" loading="lazy">
-                  <img class="project__phone" src="assets/shots/hotel-phone.jpg" width="780" height="1688" alt="Aurelia Cove on a phone" loading="lazy">
+                  <div class="project__desk"><img src="assets/shots/hotel-desk.jpg" width="1440" height="900" alt="Aurelia Cove homepage on desktop" loading="lazy"></div>
+                  <div class="project__phone"><img src="assets/shots/hotel-phone.jpg" width="780" height="1688" alt="Aurelia Cove on a phone" loading="lazy"></div>
                 </div>
               </div>
             </div>
@@ -295,8 +297,8 @@
                   <a href="tuition/" class="link-arrow">Open live site <i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="project__media">
-                  <img class="project__desk" src="assets/shots/tuition-inner.jpg" width="1440" height="900" alt="Pencil and Polaris class cards on desktop" loading="lazy">
-                  <img class="project__phone" src="assets/shots/tuition-phone.jpg" width="780" height="1688" alt="Pencil and Polaris on a phone" loading="lazy">
+                  <div class="project__desk"><img src="assets/shots/tuition-desk.jpg" width="1440" height="900" alt="Pencil and Polaris homepage on desktop" loading="lazy"></div>
+                  <div class="project__phone"><img src="assets/shots/tuition-phone.jpg" width="780" height="1688" alt="Pencil and Polaris on a phone" loading="lazy"></div>
                 </div>
               </div>
             </div>
@@ -318,8 +320,8 @@
                   <a href="gym/" class="link-arrow">Open live site <i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="project__media">
-                  <img class="project__desk" src="assets/shots/gym-desk.jpg" width="1440" height="900" alt="VoltCore Athletics homepage on desktop" loading="lazy">
-                  <img class="project__phone" src="assets/shots/gym-phone.jpg" width="780" height="1688" alt="VoltCore Athletics on a phone" loading="lazy">
+                  <div class="project__desk"><img src="assets/shots/gym-desk.jpg" width="1440" height="900" alt="VoltCore Athletics homepage on desktop" loading="lazy"></div>
+                  <div class="project__phone"><img src="assets/shots/gym-phone.jpg" width="780" height="1688" alt="VoltCore Athletics on a phone" loading="lazy"></div>
                 </div>
               </div>
             </div>
@@ -641,20 +643,33 @@
               <p>Most of your customers find you on a phone. Every layout is built for small screens, then scaled up.</p>
             </div>
             <div class="phones" aria-hidden="true">
-              <img src="assets/shots/salon-phone.jpg" width="780" height="1688" alt="" loading="lazy">
-              <img src="assets/shots/gym-phone.jpg" width="780" height="1688" alt="" loading="lazy">
-              <img src="assets/shots/hotel-phone.jpg" width="780" height="1688" alt="" loading="lazy">
+              <div class="phones__ph"><img src="assets/shots/salon-phone.jpg" width="780" height="1688" alt="" loading="lazy"></div>
+              <div class="phones__ph"><img src="assets/shots/gym-phone.jpg" width="780" height="1688" alt="" loading="lazy"></div>
+              <div class="phones__ph"><img src="assets/shots/hotel-phone.jpg" width="780" height="1688" alt="" loading="lazy"></div>
             </div>
           </article>
 
           <article class="cell cell--accent" data-reveal style="--d:.08s">
-            <i class="ph-light ph-whatsapp-logo cell__icon" aria-hidden="true"></i>
+            <div class="chat" data-chat aria-hidden="true">
+              <p class="chat__b chat__b--in">Hi! Can I book a haircut for Saturday at 11?</p>
+              <div class="chat__slot">
+                <p class="chat__b chat__b--out"><span>Done! You're booked for Sat, 11:00.</span><span class="chat__ok"><i class="ph-light ph-checks"></i></span></p>
+                <p class="chat__t"><i></i><i></i><i></i></p>
+              </div>
+            </div>
             <h3>WhatsApp, calls and bookings</h3>
             <p>One tap to message, call or book. Contact forms land straight in your inbox.</p>
           </article>
 
           <article class="cell cell--grid" data-reveal style="--d:.16s">
-            <i class="ph-light ph-magnifying-glass cell__icon" aria-hidden="true"></i>
+            <div class="serp" data-serp aria-hidden="true">
+              <p class="serp__bar"><i class="ph-light ph-magnifying-glass"></i><span class="serp__q" data-q="hair salon chelsea">hair salon chelsea</span><span class="serp__caret"></span></p>
+              <div class="serp__hit">
+                <span class="serp__crumb"><span class="serp__fav">V</span>Velvet &amp; Bloom &rsaquo; Chelsea</span>
+                <span class="serp__title">Velvet &amp; Bloom | Hair and beauty in Chelsea</span>
+                <span class="serp__meta"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> 4.9 &middot; Beauty salon &middot; Open today</span>
+              </div>
+            </div>
             <h3>Found on Google</h3>
             <p>Clean titles, descriptions, share previews and a Google Maps embed, set up from day one.</p>
           </article>
@@ -668,7 +683,15 @@
           </article>
 
           <article class="cell cell--code" data-reveal style="--d:.08s">
-            <i class="ph-light ph-lightning cell__icon" aria-hidden="true"></i>
+            <div class="code" aria-hidden="true">
+              <p class="code__bar"><i></i><i></i><i></i><span>index.html</span></p>
+              <pre><code data-code><span class="k-p">&lt;</span><span class="k-t">section</span><span class="k-a"> class</span><span class="k-p">=</span><span class="k-s">"hero"</span><span class="k-p">&gt;</span>
+<span class="k-x">  </span><span class="k-p">&lt;</span><span class="k-t">h1</span><span class="k-p">&gt;</span><span class="k-x">Fresh bread, baked daily.</span><span class="k-p">&lt;/</span><span class="k-t">h1</span><span class="k-p">&gt;</span>
+<span class="k-x">  </span><span class="k-p">&lt;</span><span class="k-t">a</span><span class="k-a"> href</span><span class="k-p">=</span><span class="k-s">"wa.me/…"</span><span class="k-p">&gt;</span>
+<span class="k-x">    Order on WhatsApp</span>
+<span class="k-x">  </span><span class="k-p">&lt;/</span><span class="k-t">a</span><span class="k-p">&gt;</span>
+<span class="k-p">&lt;/</span><span class="k-t">section</span><span class="k-p">&gt;</span></code></pre>
+            </div>
             <h3>Fast, hand-coded, and yours</h3>
             <p>No heavy page builders and no monthly platform fees. You own every file, and hosting can be free.</p>
             <p class="mono">HTML / CSS / JavaScript</p>
@@ -683,6 +706,8 @@
         <header class="sec-head sec-head--narrow" data-reveal>
           <h2 class="h2">From first message to live site in about two weeks.</h2>
         </header>
+        <div class="steps-wrap">
+        <div class="rail" aria-hidden="true"><i class="rail__fill"></i></div>
         <ol class="steps" role="list">
           <li class="step" data-reveal>
             <span class="step__when">Day 1</span>
@@ -705,6 +730,7 @@
             <p>Your site goes live on your domain, connected to Google, with support after launch.</p>
           </li>
         </ol>
+        </div>
       </div>
     </section>
 
@@ -827,7 +853,7 @@
     </section>
 
     <!-- CHECKOUT (opened by the "Get ..." buttons; payment handled by PayHere via api/checkout.js) -->
-    <dialog class="pay" data-pay aria-labelledby="pay-title">
+    <dialog class="pay" data-pay data-lenis-prevent aria-labelledby="pay-title">
       <form class="pay__core" data-pay-form novalidate>
         <button type="button" class="pay__close" data-pay-close aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
         <p class="eyebrow">Checkout</p>
@@ -881,9 +907,9 @@
           <p class="lead" data-reveal style="--d:.06s">REXER is a web design studio for local businesses, founded by Adithya Abhiman. We help salons, restaurants, clinics, cafés, shops and hotels look as good online as they do in real life.</p>
           <p data-reveal style="--d:.12s">Every site is hand-coded, quick to load and designed around one goal: getting you more customers. You deal with one team from the first message to launch day.</p>
           <ul class="facts" role="list" data-reveal style="--d:.18s">
-            <li><strong>25</strong><span>live demo sites</span></li>
-            <li><strong>24h</strong><span>reply time</span></li>
-            <li><strong>7 to 14</strong><span>days to launch</span></li>
+            <li><strong data-count="25">25</strong><span>live demo sites</span></li>
+            <li><strong data-count="24" data-suffix="h">24h</strong><span>reply time</span></li>
+            <li><strong data-count="14" data-from="7" data-prefix="7 to ">7 to 14</strong><span>days to launch</span></li>
           </ul>
         </div>
       </div>
@@ -996,7 +1022,7 @@
           <li><a href="https://wa.me/94761411216" target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a></li>
         </ul>
       </div>
-      <p class="foot__word" aria-hidden="true"><img src="assets/rexer-logo.svg" width="751" height="306" alt="" loading="lazy"></p>
+      <p class="foot__word" aria-hidden="true"><span class="foot__mark"><img src="assets/rexer-logo.svg" width="751" height="306" alt="" loading="lazy"><span class="foot__glint"></span></span></p>
       <div class="foot__bottom">
         <p>&copy; <span data-year>2026</span> REXER. All rights reserved.</p>
         <p>Demo businesses are fictional. Photos from Unsplash.</p>
@@ -1008,7 +1034,13 @@
     <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
   </a>
 
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/Flip.min.js" defer></script>
+  <script src="assets/gl.js" defer></script>
+  <script src="assets/motion.js" defer></script>
   <script src="assets/rexer.js" defer></script>
 </body>
 </html>

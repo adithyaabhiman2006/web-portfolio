@@ -3,3 +3,5 @@ supabase/
 SETUP.md
 README.md
 _shared/
+.env*
+node_modules/
