@@ -142,5 +142,8 @@
     window.addEventListener('rexer:intro-out', start, { once: true });
     setTimeout(start, 15000);
   } else if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  else {
+    window.addEventListener('load', start, { once: true });
+    setTimeout(start, 3500);   /* slow connections: images can hold 'load' back for a long time */
+  }
 })();
