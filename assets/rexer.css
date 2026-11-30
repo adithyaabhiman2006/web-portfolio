@@ -728,9 +728,10 @@ body{font-optical-sizing:auto;text-rendering:auto}
 .hero__gl.is-on{opacity:1}
 
 /* ---------- Hero: GSAP plays the entrance, the CSS keyframes stand down ---------- */
-.m3:not(.m3-off) .hero :is(.pill,.w,.hero__row,.reel){animation:none}
-.m3:not(.m3-off) .hero :is(.pill,.hero__row,.reel){opacity:0}
-.m3:not(.m3-off) .hero__title{visibility:hidden}
+/* motion.js takes the hero over; if it's late (.hero-css, set by the head script), the CSS entrance plays instead */
+.m3:not(.m3-off):not(.hero-css) .hero :is(.pill,.w,.hero__row,.reel){animation:none}
+.m3:not(.m3-off):not(.hero-css) .hero :is(.pill,.hero__row,.reel){opacity:0}
+.m3:not(.m3-off):not(.hero-css) .hero__title{visibility:hidden}
 .m3:not(.m3-off) .hero__title .nowrap{display:inline-block}
 .hero__title .ch{display:inline-block}
 .hero__title .w--split{clip-path:inset(-.42em -.3em -.24em -.3em)}

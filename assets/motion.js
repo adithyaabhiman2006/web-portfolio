@@ -93,12 +93,17 @@
     if ('IntersectionObserver' in win) new IntersectionObserver(function (en) { live = en[0].isIntersecting; }).observe(reel);
     /* entrance: spins in fast and curved, then settles into a slow drift */
     win.__reel = { spinIn: function () { st.boost = 18; st.bend = 1.7; G.to(st, { boost: 0, bend: 1, duration: 2.8, ease: 'power3.out' }); } };
+    /* arriving late (the CSS hero already played): ease from flat into the curve instead of snapping */
+    if (root.classList.contains('hero-css')) { st.bend = 0; G.to(st, { bend: 1, duration: 1.6, ease: 'power2.inOut' }); }
   });
 
   /* ================= Hero entrance: letters rise out of their words, "look big." swells ================= */
   safe('hero', function () {
     var title = $('.hero__title');
     if (!title) return;
+    /* scripts arrived late and the CSS entrance already showed the hero: leave it be */
+    if (root.classList.contains('hero-css')) return;
+    win.__m3hero = true;   /* tells the head script's deadline that the hero is taken */
     var words = $$('.w', title), chars = [];
     words.forEach(function (w) {
       var txt = w.textContent;
